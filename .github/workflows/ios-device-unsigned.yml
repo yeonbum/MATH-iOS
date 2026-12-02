@@ -32,8 +32,8 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p build/logs
-          # Reuse the previously validated project setup. This also compiles the simulator app.
-          bash scripts/build_ios.sh 2>&1 | tee build/logs/prepare.log
+          # Device IPA builds should not depend on a simulator compilation.
+          MATE_SKIP_SIMULATOR_BUILD=1 bash scripts/build_ios.sh 2>&1 | tee build/logs/prepare.log
 
       - name: Build unsigned MATE for physical iPhone
         shell: bash
@@ -67,6 +67,17 @@ jobs:
           (cd build/ipa && zip -qr MATE-unsigned.ipa Payload)
           unzip -l build/ipa/MATE-unsigned.ipa | grep -E 'Payload/MATE.app/(MATE|Frameworks/llama.framework/llama)' || true
           echo 'Unsigned IPA ready for a free Apple-ID sideloading tool.'
+
+      - name: Show first actionable errors on failure
+        if: failure()
+        shell: bash
+        run: |
+          for logfile in build/logs/prepare.log build/logs/iphone-build.log; do
+            if [[ -f "$logfile" ]]; then
+              echo "===== $logfile ====="
+              grep -nE 'error:|fatal error:|BUILD FAILED|\[MATE\] ERROR|No such module|failed' "$logfile" | tail -80 || true
+            fi
+          done
 
       - name: Upload unsigned iPhone IPA and logs
         if: always()

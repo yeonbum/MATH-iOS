@@ -1,0 +1,866 @@
+[MATE] Installing locally bundled KaTeX 0.16.22
+⚙️  Generating plists...
+⚙️  Generating project...
+⚙️  Writing project...
+Created project at /Users/runner/work/MATH-iOS/MATH-iOS/MATE.xcodeproj
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild -project MATE.xcodeproj -scheme MATE -configuration Debug -sdk iphonesimulator -destination "generic/platform=iOS Simulator" -derivedDataPath build/DerivedData CODE_SIGNING_ALLOWED=NO build
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+    SDKROOT = iphonesimulator26.5
+
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (1 target)
+    Target 'MATE' in project 'MATE' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -arch arm64 -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -x objective-c++ -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -arch arm64 -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/runner/work/MATH-iOS/MATH-iOS/iosApp/MATE/Assets.xcassets
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -arch x86_64 -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -x objective-c++ -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -arch x86_64 -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -x c -c /dev/null
+
+Build description signature: 88c89bdf49ff80c1b523cb238929307f
+Build description path: /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/XCBuildData/88c89bdf49ff80c1b523cb238929307f.xcbuilddata
+CreateBuildDirectory /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products
+    cd /Users/runner/work/MATH-iOS/MATH-iOS/MATE.xcodeproj
+    builtin-create-build-directory /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products
+
+CreateBuildDirectory /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex
+    cd /Users/runner/work/MATH-iOS/MATH-iOS/MATE.xcodeproj
+    builtin-create-build-directory /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex
+
+ClangStatCache /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache
+    cd /Users/runner/work/MATH-iOS/MATH-iOS/MATE.xcodeproj
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -o /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache
+
+WriteAuxiliaryFile /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE-037937d9c371e18e2094d4c950ad94ac-VFS-iphonesimulator/all-product-headers.yaml
+    cd /Users/runner/work/MATH-iOS/MATH-iOS/MATE.xcodeproj
+    write-file /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE-037937d9c371e18e2094d4c950ad94ac-VFS-iphonesimulator/all-product-headers.yaml
+
+CreateBuildDirectory /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+    cd /Users/runner/work/MATH-iOS/MATH-iOS/MATE.xcodeproj
+    builtin-create-build-directory /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/ExplicitPrecompiledModules
+    cd /Users/runner/work/MATH-iOS/MATH-iOS/MATE.xcodeproj
+    builtin-create-build-directory /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+    cd /Users/runner/work/MATH-iOS/MATH-iOS/MATE.xcodeproj
+    builtin-create-build-directory /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+
+CreateBuildDirectory /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator
+    cd /Users/runner/work/MATH-iOS/MATH-iOS/MATE.xcodeproj
+    builtin-create-build-directory /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator
+
+ProcessXCFramework /Users/runner/work/MATH-iOS/MATH-iOS/Vendor/llama.xcframework /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator/llama.framework ios simulator
+    cd /Users/runner/work/MATH-iOS/MATH-iOS/MATE.xcodeproj
+    builtin-process-xcframework --xcframework /Users/runner/work/MATH-iOS/MATH-iOS/Vendor/llama.xcframework --platform ios --environment simulator --target-path /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator
+
+WriteAuxiliaryFile /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/x86_64/af3fcb34312c57c0f52879cdce924b91-common-args.resp (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    write-file /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/x86_64/af3fcb34312c57c0f52879cdce924b91-common-args.resp
+'-std=c++17' '-stdlib=libc++' -fobjc-arc -fobjc-weak -fmodules -fno-cxx-modules -gmodules '-fmodules-cache-path=/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex' '-D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG' -fpascal-strings -O0 -fno-common '-DDEBUG=1' '-DOBJC_OLD_DISPATCH_PROTOTYPES=0' -fasm-blocks -g -fvisibility-inlines-hidden '-fobjc-abi-version=2' -fobjc-legacy-dispatch -iquote /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/MATE-generated-files.hmap -I/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/MATE-own-target-headers.hmap -I/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/MATE-all-target-headers.hmap -iquote /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/MATE-project-headers.hmap -I/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator/include -I/Users/runner/work/MATH-iOS/MATH-iOS/Vendor/Headers -I/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/DerivedSources-normal/x86_64 -I/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/DerivedSources/x86_64 -I/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/DerivedSources -F/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator -FVendor
+
+WriteAuxiliaryFile /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/x86_64/MATE_const_extract_protocols.json (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    write-file /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/x86_64/MATE_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/x86_64/MATE.SwiftFileList (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    write-file /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/x86_64/MATE.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/x86_64/MATE.SwiftConstValuesFileList (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    write-file /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/x86_64/MATE.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/x86_64/MATE.LinkFileList (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    write-file /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/x86_64/MATE.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/x86_64/MATE-OutputFileMap.json (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    write-file /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/x86_64/MATE-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/arm64/af3fcb34312c57c0f52879cdce924b91-common-args.resp (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    write-file /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/arm64/af3fcb34312c57c0f52879cdce924b91-common-args.resp
+'-std=c++17' '-stdlib=libc++' -fobjc-arc -fobjc-weak -fmodules -fno-cxx-modules -gmodules '-fmodules-cache-path=/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex' '-D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG' -fpascal-strings -O0 -fno-common '-DDEBUG=1' '-DOBJC_OLD_DISPATCH_PROTOTYPES=0' -g -fvisibility-inlines-hidden '-fobjc-abi-version=2' -fobjc-legacy-dispatch -iquote /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/MATE-generated-files.hmap -I/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/MATE-own-target-headers.hmap -I/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/MATE-all-target-headers.hmap -iquote /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/MATE-project-headers.hmap -I/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator/include -I/Users/runner/work/MATH-iOS/MATH-iOS/Vendor/Headers -I/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/DerivedSources-normal/arm64 -I/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/DerivedSources/arm64 -I/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/DerivedSources -F/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator -FVendor
+
+WriteAuxiliaryFile /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/arm64/MATE_const_extract_protocols.json (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    write-file /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/arm64/MATE_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/arm64/MATE.SwiftFileList (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    write-file /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/arm64/MATE.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/arm64/MATE.SwiftConstValuesFileList (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    write-file /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/arm64/MATE.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/arm64/MATE.LinkFileList (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    write-file /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/arm64/MATE.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/arm64/MATE-OutputFileMap.json (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    write-file /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/arm64/MATE-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/MATE.hmap (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    write-file /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/MATE.hmap
+
+WriteAuxiliaryFile /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/MATE.DependencyStaticMetadataFileList (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    write-file /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/MATE.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/MATE.DependencyMetadataFileList (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    write-file /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/MATE.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/MATE-project-headers.hmap (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    write-file /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/MATE-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/MATE-own-target-headers.hmap (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    write-file /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/MATE-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/MATE-generated-files.hmap (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    write-file /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/MATE-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/MATE-all-target-headers.hmap (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    write-file /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/MATE-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/MATE-all-non-framework-target-headers.hmap (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    write-file /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/MATE-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/MATE-DebugDylibPath-normal-x86_64.txt (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    write-file /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/MATE-DebugDylibPath-normal-x86_64.txt
+
+WriteAuxiliaryFile /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/MATE-DebugDylibPath-normal-arm64.txt (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    write-file /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/MATE-DebugDylibPath-normal-arm64.txt
+
+WriteAuxiliaryFile /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/MATE-DebugDylibInstallName-normal-x86_64.txt (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    write-file /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/MATE-DebugDylibInstallName-normal-x86_64.txt
+
+WriteAuxiliaryFile /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/MATE-DebugDylibInstallName-normal-arm64.txt (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    write-file /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/MATE-DebugDylibInstallName-normal-arm64.txt
+
+MkDir /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator/MATE.app/Frameworks (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    /bin/mkdir -p /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator/MATE.app/Frameworks
+
+MkDir /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator/MATE.app (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    /bin/mkdir -p /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator/MATE.app
+
+Ld /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/x86_64/Binary/__preview.dylib normal x86_64 (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target x86_64-apple-ios18.0-simulator -dynamiclib -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -L/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator -F/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator -FVendor -install_name @rpath/MATE.debug.dylib -Xlinker -dead_strip -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/x86_64/MATE_dependency_info.dat -o /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/x86_64/Binary/__preview.dylib
+
+Ld /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/arm64/Binary/__preview.dylib normal arm64 (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios18.0-simulator -dynamiclib -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -L/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator -F/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator -FVendor -install_name @rpath/MATE.debug.dylib -Xlinker -dead_strip -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/arm64/MATE_dependency_info.dat -o /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/arm64/Binary/__preview.dylib
+
+MkDir /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/assetcatalog_output/unthinned (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    /bin/mkdir -p /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/assetcatalog_output/unthinned
+
+MkDir /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/assetcatalog_output/thinned (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    /bin/mkdir -p /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/assetcatalog_output/thinned
+
+GenerateAssetSymbols /Users/runner/work/MATH-iOS/MATH-iOS/iosApp/MATE/Assets.xcassets (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool /Users/runner/work/MATH-iOS/MATH-iOS/iosApp/MATE/Assets.xcassets --compile /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator/MATE.app --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/assetcatalog_dependencies --output-partial-info-plist /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/assetcatalog_generated_info.plist --app-icon AppIcon --compress-pngs --enable-on-demand-resources YES --development-region en --target-device iphone --target-device ipad --minimum-deployment-target 18.0 --platform iphonesimulator --bundle-identifier dev.mateapp.ios --generate-swift-asset-symbol-extensions NO --generate-swift-asset-symbols /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/DerivedSources/GeneratedAssetSymbols.swift --generate-objc-asset-symbols /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/DerivedSources/GeneratedAssetSymbols.h --generate-asset-symbol-index /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/* com.apple.actool.compilation-results */
+/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/DerivedSources/GeneratedAssetSymbols.h
+/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/DerivedSources/GeneratedAssetSymbols.swift
+
+
+CpResource /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator/MATE.app/katex /Users/runner/work/MATH-iOS/MATH-iOS/katex (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/MATH-iOS/MATH-iOS/katex /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator/MATE.app
+
+CreateUniversalBinary /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator/MATE.app/__preview.dylib normal arm64\ x86_64 (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo -create /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/arm64/Binary/__preview.dylib /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/x86_64/Binary/__preview.dylib -output /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator/MATE.app/__preview.dylib
+
+CompileAssetCatalogVariant thinned /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator/MATE.app /Users/runner/work/MATH-iOS/MATH-iOS/iosApp/MATE/Assets.xcassets (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool /Users/runner/work/MATH-iOS/MATH-iOS/iosApp/MATE/Assets.xcassets --compile /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/assetcatalog_output/thinned --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/assetcatalog_dependencies_thinned --output-partial-info-plist /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/assetcatalog_generated_info.plist_thinned --app-icon AppIcon --compress-pngs --enable-on-demand-resources YES --development-region en --target-device iphone --target-device ipad --minimum-deployment-target 18.0 --platform iphonesimulator
+/* com.apple.actool.compilation-results */
+/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/assetcatalog_generated_info.plist_thinned
+/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/assetcatalog_output/thinned/AppIcon60x60@2x.png
+/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/assetcatalog_output/thinned/AppIcon76x76@2x~ipad.png
+/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/assetcatalog_output/thinned/Assets.car
+
+
+SwiftDriver MATE normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    builtin-SwiftDriver -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name MATE -Onone @/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/x86_64/MATE.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target x86_64-apple-ios18.0-simulator -g -module-cache-path /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator -F /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator -F Vendor -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/x86_64/MATE-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/x86_64/MATE.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/x86_64/MATE_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/MATE-generated-files.hmap -Xcc -I/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/MATE-own-target-headers.hmap -Xcc -I/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/MATE-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/MATE-project-headers.hmap -Xcc -I/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/MATH-iOS/MATH-iOS/Vendor/Headers -Xcc -I/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/DerivedSources-normal/x86_64 -Xcc -I/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/DerivedSources/x86_64 -Xcc -I/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/x86_64/MATE-Swift.h -import-objc-header /Users/runner/work/MATH-iOS/MATH-iOS/iosApp/Native/MateBridge.h -working-directory /Users/runner/work/MATH-iOS/MATH-iOS -experimental-emit-module-separately -disable-cmo
+
+SwiftDriver MATE normal arm64 com.apple.xcode.tools.swift.compiler (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    builtin-SwiftDriver -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name MATE -Onone @/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/arm64/MATE.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator -F /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator -F Vendor -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/arm64/MATE-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/arm64/MATE.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/arm64/MATE_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/MATE-generated-files.hmap -Xcc -I/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/MATE-own-target-headers.hmap -Xcc -I/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/MATE-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/MATE-project-headers.hmap -Xcc -I/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/MATH-iOS/MATH-iOS/Vendor/Headers -Xcc -I/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/arm64/MATE-Swift.h -import-objc-header /Users/runner/work/MATH-iOS/MATH-iOS/iosApp/Native/MateBridge.h -working-directory /Users/runner/work/MATH-iOS/MATH-iOS -experimental-emit-module-separately -disable-cmo
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/_Builtin_stddef-8H4NAN78Y6A4MXDQG0T6DVNHY.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/SwiftShims-1QQ9IRGEQS0H3BIOR72GQVG5N.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/DeveloperToolsSupport-9IJNA8U1NS8DUU5QJGXFR6502.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/ptrcheck-840WGJH9O8G28AZA2PYPB0FKQ.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/DeveloperToolsSupport-3FCSMAKCYZW6OIAAI1YENM4W7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/_AvailabilityInternal-8FLKFPLWIZHBMYJRDWC196S93.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/ptrcheck-BUE72B01KCXEZZYIR18N1PR8L.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/_Builtin_float-1T27S0FS4HISBU61BZBKYZNT8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/_Builtin_stddef-4BUTGRFJOBGQT9I7XXTBHBKWE.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/_Builtin_stdarg-EMGTHP1NO8JH86NSNMWAO15VC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/_Builtin_stdbool-63UTX0697Z9XU9EJFR9GVV8UU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/_SwiftConcurrencyShims-4ZM8VWDIX2MEGDGN1MYILZHG5.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/ptrauth-2RFVT6NH5CEJ63S0B8KH0MVIB.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/_Builtin_stdbool-2WKPP5Q9C25C7C2G49HS6RNGX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/_Builtin_float-4VYP4DY6SWG8CI2IPQM84F4OW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/_DarwinFoundation1-AFJV9PHZZBEPRATVC0WAC8IKR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/SwiftShims-AO138W67RAKNE6H7BIVC92BS0.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/_AvailabilityInternal-2VLI8CQFN87BQM0JANSKUPC2Z.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/_Builtin_limits-1PCBZ5RFO1YMZSN6KH6TPP35J.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/ExtensionFoundation-C9C2UUYF3UOAZHIFGAL2AS3TM.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/_SwiftConcurrencyShims-71UHG0JNO0RK7X8VWP2UQR2GG.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/_DarwinFoundation1-9AC9FDJGNJPG12LENGH7F0U20.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/_Builtin_stdarg-F2DM8ROO9XO9H2PP1FC9C89BJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/ptrauth-36OGQMWA5ULPIVV7PILI9WJPJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/_DarwinFoundation2-8D6U7HE42NY7QBCB8RKN9RFTQ.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/ExtensionFoundation-AZA0JUPE5DE74DM11X3NX1F7D.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/_DarwinFoundation2-7KDQ7ACLAKB1ZUBBKXII9J0EX.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/_Builtin_limits-3BF6MOQGV1MOQRF65447TWKNN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/_Builtin_stdint-BKSENQE0VEDVGWGIVW917H3CM.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/_Builtin_tgmath-7EWP0F00UANOE4CRIUJH3AYOW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/_Builtin_tgmath-5YV3425LTID50YWR9P1JO9OOJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/_Builtin_stdatomic-7H6RQW56M4QVRAAZ61XHWCZHV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/_DarwinFoundation3-6V9FL8ATDHZDKWCLJ35E8KSVF.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/sys_types-6FZUS4B8TYVTKL96EFRNFR9ND.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/sys_types-C7VQH3IXC6IW5NAUSXMDJY8BJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/_Builtin_intrinsics-CT7RIPG7F31WDP8NQIRVNZCXL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/_Builtin_inttypes-CQSE3MYTQ04704EF09ZOASU2S.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/_Builtin_stdint-5ZZWXUYMPUK7UDQOWB8JIOA8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/Darwin-2TDLLRMYAPV5MOVU5DNKTKYUM.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/_DarwinFoundation3-DNUZ24OPCV89DC99PM5P7593E.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/simd-8306XN57ZE0SQM28W5TZP9FNS.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/_Builtin_intrinsics-8FRJU1HO6R885QXVYUUF8USL1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/ObjectiveC-293F6PU7GMJ8L5V06U8JSBIJQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/Spatial-9SXSV6MBJCRJL0MXK7A9DC4NO.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/_Builtin_stdatomic-1KCEWZ1VBICWE5ND7RY7L5Q32.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/os_object-4KKY6S2UJOSFJUZ6SVXWHKXIY.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/_Builtin_inttypes-QEBKPLP7AYYT2BK415JFZV.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/simd-B89B50PCV0TN1YGYBGF5FLYMS.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/Darwin-5DBI3C6ZKSP7MYSFZWFW2SPRD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/os_workgroup-924QNELK4HNZOX1EG5Y1B2E0C.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/MachO-20CDJNNA94PS7NTHK97WHU64W.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/Dispatch-62406CX5CDHHZ9CFTBQ2I4HZN.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/ObjectiveC-3ZQA9MVZSOLRLI445RZYK5E2M.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/Spatial-J2TYN735WOE0L2PPWO9E191F.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/CoreFoundation-5H79F6O8KYJIV81LL1XQENHLX.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/os_object-EPVN7H5PM03LF3P24JOW9Q9RV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/XPC-5IHUI9IRAX8SC35TZKLWWVZVI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/dnssd-4AIOCXZVARBW5339GO3R3KKMB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/CFNetwork-5OHTE2KJL3ASSF9D8UG78ABOB.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/os_workgroup-3ICYCYSE00DYLAUO570SGQBQI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/Security-CXO442DKILST4UQLW665GJ5MO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/CoreAudioTypes-4MESNM9HGPIV5EBENL0CLZVE2.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/Dispatch-5DP7W222HZ8NA5SLNVGVTNQY0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/CoreGraphics-CZ3255XXS4O76TO266FB2RJOZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/CoreAudio-1H575MN8VGGW1OEIUEUU89882.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/Foundation-PFF19K7YLTV4WSX0Z4ZTLDCK.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/XPC-DJNKR718WP72WIZVTWVJOMLFY.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/dnssd-66AYFJKOQ1DA28YXQ944DZKHS.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/CoreFoundation-4383RAZ3NWQT51GZFNWH1ANZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/ImageIO-85KQVY99ISH29PKMSOLR4WVZC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/CoreText-DBBTNZE5ETICOZZR13M3Q1D4T.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/CoreAudioTypes-7H47JD205NM7DAEIHXLHL33KL.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/Security-7J9RSA4MUP6NGPYVCQQVURMFU.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/CoreAudio-55IXZPTZE5S38FZUX3FPZF3ZR.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/CFNetwork-7539VLGEIKFF42UCS9M4I9I9A.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/Symbols-43ETWZH4REWP2V0QW0GBLYN5Z.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/CoreData-F166UTO74KAQSEB5LSVKTZ2O5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/UIUtilities-7417HPOUVUE7YF52NS143W7SV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/OpenGLES-1W79IGOKIYSFAK7YZECGWILTN.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/Foundation-8S56N10ZEYX05PMYX39UMV7TB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/IOSurface-B0WNZLXEFXIJDERDN5J1Y3JG8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/DataDetection-EECDQMKOGJ22DD3A1AAHEPEQ1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/CoreMIDI-9Q8J9CVV33C6YSPS4F8D39DPT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/Metal-6J2ECANXO1NBBR5I4NHYN0ON.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/FileProvider-8O0BAKIRQW5WBLGRN0MJWONYB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/AudioToolbox-BYKH7TX6N47SVASMD0TKVH84R.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/CoreTransferable-3OBUIX39R22R1FVK0K1DJAVUU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/CoreVideo-4UW7T5MZP2564XC5KF10JZ2M7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/UniformTypeIdentifiers-BQDN3DCEH48JL6UPPEP09O921.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/UniformTypeIdentifiers-7BP5ECU9IT0BFKO4QVZ368AEC.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/OpenGLES-2IE3164SGRJV4TUWDH19EJZI2.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/CoreData-5RSARJKSPKBA5NKPUF06VT3J9.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/IOSurface-URGU2S92BM89NPORVPWQI61A.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/UserNotifications-57NN2FZE3PZFO9DY6LONCGYM4.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/Symbols-5LOD5O9SPJYUIIDTUQPJ0KYKB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/CoreMedia-7WFW5O9LL5VHVK88T72DTHJJD.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/DataDetection-99RZHAHHMFX8GEYS46BYO99OS.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/QuartzCore-9629X0NZRHSPJSNHBVOPD7183.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/Metal-1L5QVOS12VPM4W74QYKA82JAR.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/Network-EPS5G7MJP88BSSP4DDH2GP276.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/MediaToolbox-8QYFZZU9SVQT7U631983PEWWA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/SwiftUICore-N572RXNYJFD2KJUPSYTO063P.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/_LocationEssentials-2D54HV0JB3Y4TEXJGXMWPDNDQ.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/AVRouting-8Y4S96L3AQV6CUQE3MZW3GU09.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/CoreMIDI-BB8Z9FQSSKVDV8HGQQ84PGQB0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/Network-BWVUX47GRCT4KC2PL6AOPCUBF.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/CoreLocation-CC0T4LNTBWO3VOHM0QL8D8KVG.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/UIUtilities-90TKBA8IQNIFWHM3QK5FA8PX7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/CoreImage-D99TML4QROJ75J0U2PQLDPKPI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/AVFAudio-34XJWLJSPKWFKU05BBAF15V6R.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/AVRouting-DPTQ5Y0PJ7XTVFKP82J5GD9BC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/_LocationEssentials-7G2CWXRI2TSKP864NUFRZPTJJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/Accessibility-2WSRTXGTH5TDO3JAHEKT3P2VV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/UserNotifications-F10PSTT3OFG3LB8V9P1V4CFIY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/CoreLocation-4TKKJGGJNQXHZJ2K2XQK84VIK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/AVFoundation-O74PR6P743CGC6JPPZTYVEJY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/MachO-707PTUZ59IM4MYTNGOQ4QYEB8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/UIKit-AG0AW6ZFBVBZGNA1UB6AT1RTH.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/CoreGraphics-4TRAK34XRNB8223WRMCF7KXS8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/os-56BLY6MT4DDYF3ODMZ521O6YU.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/CoreText-7I2AGAUNADRWUEB7MP0V2XWTI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/OSLog-7P72QNQJYT40B6K8506DK0N2R.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/FileProvider-3R2ZXSJGV6HNV98LHZV8Z4SPQ.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/CoreVideo-5HXVUTXHIEYAP8ZAG5D57B18Z.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/Accessibility-2121QF94ZHZYXRHCXDTIB686C.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/Photos-2EX84RQCIPOYMB40TOA1H7LRI.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/CoreMedia-COYTOBQJGSSWG5LJVLNOV7CVO.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/QuartzCore-DUF74Y3NQ4S9AM3J5IPMO5WRV.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/ImageIO-63SXM9TV71RFZXD9Y0BXMCERP.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/CoreTransferable-AZSQXY96O57AEV5885HP2V2MR.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/AudioToolbox-EPX4J2NUQQ0DBCQK9K6IDRNDN.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/CoreImage-2FPV3NO3Z969IOOK7ZBGTOUI0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/SwiftUI-9VW26SDUT7ISIMM0DEVSC98JN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/WebKit-EQDP517861N1X9EZQYRHMEBDD.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/os-42KKQYFI4BBS53WJ6D0VJBRT4.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/MediaToolbox-9FFO484L03XEZ85XLRO531PLB.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/UIKit-D72YVSUYZNX40CE94UWPJ1MZA.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/AVFAudio-D84IDR7CH4DB94RRUSOA0KIMF.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/OSLog-1ZOPMUUXF31UHXECQCWN5CUXT.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/SwiftUICore-3WH5L8UAN9IGFTY7T89I0H3ZU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/PhotosUI-YZDPSVFPCMNFRXDKG37YNQYP.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/AVFoundation-94CJ5JRVH8N9PX9KFN1JRYOEC.pcm
+
+LinkAssetCatalog /Users/runner/work/MATH-iOS/MATH-iOS/iosApp/MATE/Assets.xcassets (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    builtin-linkAssetCatalog --thinned /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/assetcatalog_output/thinned --thinned-dependencies /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/assetcatalog_dependencies_thinned --thinned-info-plist-content /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/assetcatalog_generated_info.plist_thinned --unthinned /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/assetcatalog_output/unthinned --unthinned-dependencies /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/assetcatalog_dependencies_unthinned --unthinned-info-plist-content /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/assetcatalog_generated_info.plist_unthinned --output /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator/MATE.app --plist-output /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/assetcatalog_generated_info.plist
+note: Emplaced /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator/MATE.app/AppIcon76x76@2x~ipad.png (in target 'MATE' from project 'MATE')
+note: Emplaced /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator/MATE.app/AppIcon60x60@2x.png (in target 'MATE' from project 'MATE')
+note: Emplaced /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator/MATE.app/Assets.car (in target 'MATE' from project 'MATE')
+
+SwiftGeneratePch normal arm64 Compiling\ bridging\ header (in target 'MATE' from project 'MATE')
+
+SwiftDriverJobDiscovery normal arm64 Compiling bridging header (in target 'MATE' from project 'MATE')
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ MATE (in target 'MATE' from project 'MATE')
+EmitSwiftModule normal arm64 (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    
+
+SwiftCompile normal arm64 Compiling\ MATEApp.swift,\ MateChatView.swift,\ MateCropView.swift,\ MateInferenceEngine.swift /Users/runner/work/MATH-iOS/MATH-iOS/iosApp/MATE/MATEApp.swift /Users/runner/work/MATH-iOS/MATH-iOS/iosApp/MATE/Views/MateChatView.swift /Users/runner/work/MATH-iOS/MATH-iOS/iosApp/MATE/Views/MateCropView.swift /Users/runner/work/MATH-iOS/MATH-iOS/iosApp/MATE/Services/MateInferenceEngine.swift (in target 'MATE' from project 'MATE')
+SwiftCompile normal arm64 /Users/runner/work/MATH-iOS/MATH-iOS/iosApp/MATE/MATEApp.swift (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    
+
+SwiftCompile normal arm64 /Users/runner/work/MATH-iOS/MATH-iOS/iosApp/MATE/Views/MateChatView.swift (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    
+
+SwiftCompile normal arm64 /Users/runner/work/MATH-iOS/MATH-iOS/iosApp/MATE/Views/MateCropView.swift (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    
+
+SwiftCompile normal arm64 /Users/runner/work/MATH-iOS/MATH-iOS/iosApp/MATE/Services/MateInferenceEngine.swift (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/Photos-E1TS5F3RRTWFB2X9TDO6ZVO3R.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/SwiftUI-3126XMJNRRA12VAHII0ZHKPCO.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/PhotosUI-PGHCF5F2FQ7JDHS1DAC8MCGG.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/WebKit-CSMZ50RYG0CS2FLCO20K9Z70U.pcm
+
+SwiftCompile normal arm64 Compiling\ MateRootView.swift,\ MateSettingsView.swift,\ MateStore.swift,\ GeneratedAssetSymbols.swift /Users/runner/work/MATH-iOS/MATH-iOS/iosApp/MATE/Views/MateRootView.swift /Users/runner/work/MATH-iOS/MATH-iOS/iosApp/MATE/Views/MateSettingsView.swift /Users/runner/work/MATH-iOS/MATH-iOS/iosApp/MATE/Services/MateStore.swift /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'MATE' from project 'MATE')
+SwiftCompile normal arm64 /Users/runner/work/MATH-iOS/MATH-iOS/iosApp/MATE/Views/MateRootView.swift (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    
+
+SwiftCompile normal arm64 /Users/runner/work/MATH-iOS/MATH-iOS/iosApp/MATE/Views/MateSettingsView.swift (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    
+
+SwiftCompile normal arm64 /Users/runner/work/MATH-iOS/MATH-iOS/iosApp/MATE/Services/MateStore.swift (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    
+
+SwiftCompile normal arm64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for MATE (in target 'MATE' from project 'MATE')
+
+SwiftDriver\ Compilation\ Requirements MATE normal arm64 com.apple.xcode.tools.swift.compiler (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name MATE -Onone @/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/arm64/MATE.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator -F /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator -F Vendor -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/arm64/MATE-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/arm64/MATE.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/arm64/MATE_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/MATE-generated-files.hmap -Xcc -I/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/MATE-own-target-headers.hmap -Xcc -I/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/MATE-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/MATE-project-headers.hmap -Xcc -I/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/MATH-iOS/MATH-iOS/Vendor/Headers -Xcc -I/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/arm64/MATE-Swift.h -import-objc-header /Users/runner/work/MATH-iOS/MATH-iOS/iosApp/Native/MateBridge.h -working-directory /Users/runner/work/MATH-iOS/MATH-iOS -experimental-emit-module-separately -disable-cmo
+
+SwiftGeneratePch normal x86_64 Compiling\ bridging\ header (in target 'MATE' from project 'MATE')
+
+Copy /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator/MATE.swiftmodule/arm64-apple-ios-simulator.swiftmodule /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/arm64/MATE.swiftmodule (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/arm64/MATE.swiftmodule /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator/MATE.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+SwiftDriverJobDiscovery normal x86_64 Compiling bridging header (in target 'MATE' from project 'MATE')
+
+Copy /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator/MATE.swiftmodule/arm64-apple-ios-simulator.swiftdoc /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/arm64/MATE.swiftdoc (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/arm64/MATE.swiftdoc /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator/MATE.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator/MATE.swiftmodule/arm64-apple-ios-simulator.abi.json /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/arm64/MATE.abi.json (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/arm64/MATE.abi.json /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator/MATE.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator/MATE.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/arm64/MATE.swiftsourceinfo (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/arm64/MATE.swiftsourceinfo /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator/MATE.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+SwiftEmitModule normal x86_64 Emitting\ module\ for\ MATE (in target 'MATE' from project 'MATE')
+
+EmitSwiftModule normal x86_64 (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    
+
+SwiftCompile normal x86_64 Compiling\ MATEApp.swift,\ MateChatView.swift,\ MateCropView.swift,\ MateInferenceEngine.swift /Users/runner/work/MATH-iOS/MATH-iOS/iosApp/MATE/MATEApp.swift /Users/runner/work/MATH-iOS/MATH-iOS/iosApp/MATE/Views/MateChatView.swift /Users/runner/work/MATH-iOS/MATH-iOS/iosApp/MATE/Views/MateCropView.swift /Users/runner/work/MATH-iOS/MATH-iOS/iosApp/MATE/Services/MateInferenceEngine.swift (in target 'MATE' from project 'MATE')
+SwiftCompile normal x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/iosApp/MATE/MATEApp.swift (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/iosApp/MATE/Views/MateChatView.swift (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/iosApp/MATE/Views/MateCropView.swift (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/iosApp/MATE/Services/MateInferenceEngine.swift (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    
+
+SwiftDriverJobDiscovery normal x86_64 Emitting module for MATE (in target 'MATE' from project 'MATE')
+
+SwiftDriver\ Compilation\ Requirements MATE normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name MATE -Onone @/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/x86_64/MATE.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target x86_64-apple-ios18.0-simulator -g -module-cache-path /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator -F /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator -F Vendor -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/x86_64/MATE-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/x86_64/MATE.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/x86_64/MATE_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/MATE-generated-files.hmap -Xcc -I/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/MATE-own-target-headers.hmap -Xcc -I/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/MATE-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/MATE-project-headers.hmap -Xcc -I/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/MATH-iOS/MATH-iOS/Vendor/Headers -Xcc -I/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/DerivedSources-normal/x86_64 -Xcc -I/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/DerivedSources/x86_64 -Xcc -I/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/x86_64/MATE-Swift.h -import-objc-header /Users/runner/work/MATH-iOS/MATH-iOS/iosApp/Native/MateBridge.h -working-directory /Users/runner/work/MATH-iOS/MATH-iOS -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Compiling MATEApp.swift, MateChatView.swift, MateCropView.swift, MateInferenceEngine.swift (in target 'MATE' from project 'MATE')
+
+SwiftCompile normal x86_64 Compiling\ MateRootView.swift,\ MateSettingsView.swift,\ MateStore.swift,\ GeneratedAssetSymbols.swift /Users/runner/work/MATH-iOS/MATH-iOS/iosApp/MATE/Views/MateRootView.swift /Users/runner/work/MATH-iOS/MATH-iOS/iosApp/MATE/Views/MateSettingsView.swift /Users/runner/work/MATH-iOS/MATH-iOS/iosApp/MATE/Services/MateStore.swift /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'MATE' from project 'MATE')
+SwiftCompile normal x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/iosApp/MATE/Views/MateRootView.swift (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/iosApp/MATE/Views/MateSettingsView.swift (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/iosApp/MATE/Services/MateStore.swift (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    
+
+SwiftMergeGeneratedHeaders /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/DerivedSources/MATE-Swift.h /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/arm64/MATE-Swift.h /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/x86_64/MATE-Swift.h (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/arm64/MATE-Swift.h -arch x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/x86_64/MATE-Swift.h -o /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/DerivedSources/MATE-Swift.h
+
+SwiftDriverJobDiscovery normal arm64 Compiling MateRootView.swift, MateSettingsView.swift, MateStore.swift, GeneratedAssetSymbols.swift (in target 'MATE' from project 'MATE')
+
+Copy /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator/MATE.swiftmodule/x86_64-apple-ios-simulator.swiftmodule /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/x86_64/MATE.swiftmodule (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/x86_64/MATE.swiftmodule /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator/MATE.swiftmodule/x86_64-apple-ios-simulator.swiftmodule
+
+Copy /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator/MATE.swiftmodule/x86_64-apple-ios-simulator.swiftdoc /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/x86_64/MATE.swiftdoc (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/x86_64/MATE.swiftdoc /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator/MATE.swiftmodule/x86_64-apple-ios-simulator.swiftdoc
+
+Copy /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator/MATE.swiftmodule/x86_64-apple-ios-simulator.abi.json /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/x86_64/MATE.abi.json (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/x86_64/MATE.abi.json /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator/MATE.swiftmodule/x86_64-apple-ios-simulator.abi.json
+
+Copy /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator/MATE.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/x86_64/MATE.swiftsourceinfo (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/x86_64/MATE.swiftsourceinfo /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator/MATE.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo
+
+SwiftCompile normal arm64 Compiling\ MateLibraryView.swift,\ MateMathText.swift,\ MateModelFiles.swift,\ MateModels.swift /Users/runner/work/MATH-iOS/MATH-iOS/iosApp/MATE/Views/MateLibraryView.swift /Users/runner/work/MATH-iOS/MATH-iOS/iosApp/MATE/Views/MateMathText.swift /Users/runner/work/MATH-iOS/MATH-iOS/iosApp/MATE/Services/MateModelFiles.swift /Users/runner/work/MATH-iOS/MATH-iOS/iosApp/MATE/Models/MateModels.swift (in target 'MATE' from project 'MATE')
+SwiftCompile normal arm64 /Users/runner/work/MATH-iOS/MATH-iOS/iosApp/MATE/Views/MateLibraryView.swift (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    
+
+SwiftCompile normal arm64 /Users/runner/work/MATH-iOS/MATH-iOS/iosApp/MATE/Views/MateMathText.swift (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    
+
+SwiftCompile normal arm64 /Users/runner/work/MATH-iOS/MATH-iOS/iosApp/MATE/Services/MateModelFiles.swift (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    
+
+SwiftCompile normal arm64 /Users/runner/work/MATH-iOS/MATH-iOS/iosApp/MATE/Models/MateModels.swift (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    
+
+SwiftCompile normal x86_64 Compiling\ MateLibraryView.swift,\ MateMathText.swift,\ MateModelFiles.swift,\ MateModels.swift /Users/runner/work/MATH-iOS/MATH-iOS/iosApp/MATE/Views/MateLibraryView.swift /Users/runner/work/MATH-iOS/MATH-iOS/iosApp/MATE/Views/MateMathText.swift /Users/runner/work/MATH-iOS/MATH-iOS/iosApp/MATE/Services/MateModelFiles.swift /Users/runner/work/MATH-iOS/MATH-iOS/iosApp/MATE/Models/MateModels.swift (in target 'MATE' from project 'MATE')
+SwiftCompile normal x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/iosApp/MATE/Views/MateLibraryView.swift (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/iosApp/MATE/Views/MateMathText.swift (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/iosApp/MATE/Services/MateModelFiles.swift (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/MATH-iOS/MATH-iOS/iosApp/MATE/Models/MateModels.swift (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    
+
+SwiftDriverJobDiscovery normal x86_64 Compiling MATEApp.swift, MateChatView.swift, MateCropView.swift, MateInferenceEngine.swift (in target 'MATE' from project 'MATE')
+
+SwiftDriverJobDiscovery normal x86_64 Compiling MateRootView.swift, MateSettingsView.swift, MateStore.swift, GeneratedAssetSymbols.swift (in target 'MATE' from project 'MATE')
+
+CompileC /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/x86_64/MateEngine.o /Users/runner/work/MATH-iOS/MATH-iOS/iosApp/Native/MateEngine.mm normal x86_64 objective-c++ com.apple.compilers.llvm.clang.1_0.compiler (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    
+    Using response file: /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/x86_64/af3fcb34312c57c0f52879cdce924b91-common-args.resp
+    
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -x objective-c++ -ivfsstatcache /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -target x86_64-apple-ios18.0-simulator -fmessage-length\=0 -fdiagnostics-show-note-include-stack -fmacro-backtrace-limit\=0 -fno-color-diagnostics -fmodules-prune-interval\=86400 -fmodules-prune-after\=345600 -fbuild-session-file\=/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/Session.modulevalidation -fmodules-validate-once-per-build-session -Wnon-modular-include-in-framework-module -Werror\=non-modular-include-in-framework-module -Wno-trigraphs -Wno-missing-field-initializers -Wno-missing-prototypes -Werror\=return-type -Wdocumentation -Wunreachable-code -Wquoted-include-in-framework-header -Wno-implicit-atomic-properties -Werror\=deprecated-objc-isa-usage -Wno-objc-interface-ivars -Werror\=objc-root-class -Wno-arc-repeated-use-of-weak -Wimplicit-retain-self -Wno-non-virtual-dtor -Wno-overloaded-virtual -Wno-exit-time-destructors -Wduplicate-method-match -Wno-missing-braces -Wparentheses -Wswitch -Wunused-function -Wno-unused-label -Wno-unused-parameter -Wunused-variable -Wunused-value -Wempty-body -Wuninitialized -Wconditional-uninitialized -Wno-unknown-pragmas -Wno-shadow -Wno-four-char-constants -Wno-conversion -Wconstant-conversion -Wint-conversion -Wbool-conversion -Wenum-conversion -Wno-float-conversion -Wnon-literal-null-conversion -Wobjc-literal-conversion -Wshorten-64-to-32 -Wno-newline-eof -Wno-selector -Wno-strict-selector-match -Wundeclared-selector -Wdeprecated-implementations -Wno-c++11-extensions -Wno-implicit-fallthrough -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -fstrict-aliasing -Wprotocol -Wdeprecated-declarations -Winvalid-offsetof -Wno-sign-conversion -Winfinite-recursion -Wmove -Wcomma -Wblock-capture-autoreleasing -Wstrict-prototypes -Wrange-loop-analysis -Wno-semicolon-before-method-body -Wunguarded-availability -index-store-path /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Index.noindex/DataStore @/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/x86_64/af3fcb34312c57c0f52879cdce924b91-common-args.resp -MMD -MT dependencies -MF /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/x86_64/MateEngine.d --serialize-diagnostics /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/x86_64/MateEngine.dia -c /Users/runner/work/MATH-iOS/MATH-iOS/iosApp/Native/MateEngine.mm -o /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/x86_64/MateEngine.o -index-unit-output-path /MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/x86_64/MateEngine.o
+In file included from /Users/runner/work/MATH-iOS/MATH-iOS/iosApp/Native/MateEngine.mm:14:
+/Users/runner/work/MATH-iOS/MATH-iOS/Vendor/Headers/llama.h:1506:16: warning: parameter 'candidates' not found in the function declaration [-Wdocumentation]
+ 1506 |     /// @param candidates A vector of `llama_token_data` containing the candidate tokens, their probabilities (p), and log-odds (logit) for the current position in the generated text.
+      |                ^~~~~~~~~~
+/Users/runner/work/MATH-iOS/MATH-iOS/Vendor/Headers/llama.h:1510:16: warning: parameter 'mu' not found in the function declaration [-Wdocumentation]
+ 1510 |     /// @param mu Maximum cross-entropy. This value is initialized to be twice the target cross-entropy (`2 * tau`) and is updated in the algorithm based on the error between the target and observed surprisal.
+      |                ^~
+/Users/runner/work/MATH-iOS/MATH-iOS/Vendor/Headers/llama.h:1519:16: warning: parameter 'candidates' not found in the function declaration [-Wdocumentation]
+ 1519 |     /// @param candidates A vector of `llama_token_data` containing the candidate tokens, their probabilities (p), and log-odds (logit) for the current position in the generated text.
+      |                ^~~~~~~~~~
+/Users/runner/work/MATH-iOS/MATH-iOS/Vendor/Headers/llama.h:1519:16: note: did you mean 'seed'?
+ 1519 |     /// @param candidates A vector of `llama_token_data` containing the candidate tokens, their probabilities (p), and log-odds (logit) for the current position in the generated text.
+      |                ^~~~~~~~~~
+      |                seed
+/Users/runner/work/MATH-iOS/MATH-iOS/Vendor/Headers/llama.h:1522:16: warning: parameter 'mu' not found in the function declaration [-Wdocumentation]
+ 1522 |     /// @param mu Maximum cross-entropy. This value is initialized to be twice the target cross-entropy (`2 * tau`) and is updated in the algorithm based on the error between the target and observed surprisal.
+      |                ^~
+/Users/runner/work/MATH-iOS/MATH-iOS/Vendor/Headers/llama.h:1522:16: note: did you mean 'seed'?
+ 1522 |     /// @param mu Maximum cross-entropy. This value is initialized to be twice the target cross-entropy (`2 * tau`) and is updated in the algorithm based on the error between the target and observed surprisal.
+      |                ^~
+      |                seed
+4 warnings generated.
+
+CompileC /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/arm64/MateEngine.o /Users/runner/work/MATH-iOS/MATH-iOS/iosApp/Native/MateEngine.mm normal arm64 objective-c++ com.apple.compilers.llvm.clang.1_0.compiler (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    
+    Using response file: /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/arm64/af3fcb34312c57c0f52879cdce924b91-common-args.resp
+    
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -x objective-c++ -ivfsstatcache /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -target arm64-apple-ios18.0-simulator -fmessage-length\=0 -fdiagnostics-show-note-include-stack -fmacro-backtrace-limit\=0 -fno-color-diagnostics -fmodules-prune-interval\=86400 -fmodules-prune-after\=345600 -fbuild-session-file\=/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/Session.modulevalidation -fmodules-validate-once-per-build-session -Wnon-modular-include-in-framework-module -Werror\=non-modular-include-in-framework-module -Wno-trigraphs -Wno-missing-field-initializers -Wno-missing-prototypes -Werror\=return-type -Wdocumentation -Wunreachable-code -Wquoted-include-in-framework-header -Wno-implicit-atomic-properties -Werror\=deprecated-objc-isa-usage -Wno-objc-interface-ivars -Werror\=objc-root-class -Wno-arc-repeated-use-of-weak -Wimplicit-retain-self -Wno-non-virtual-dtor -Wno-overloaded-virtual -Wno-exit-time-destructors -Wduplicate-method-match -Wno-missing-braces -Wparentheses -Wswitch -Wunused-function -Wno-unused-label -Wno-unused-parameter -Wunused-variable -Wunused-value -Wempty-body -Wuninitialized -Wconditional-uninitialized -Wno-unknown-pragmas -Wno-shadow -Wno-four-char-constants -Wno-conversion -Wconstant-conversion -Wint-conversion -Wbool-conversion -Wenum-conversion -Wno-float-conversion -Wnon-literal-null-conversion -Wobjc-literal-conversion -Wshorten-64-to-32 -Wno-newline-eof -Wno-selector -Wno-strict-selector-match -Wundeclared-selector -Wdeprecated-implementations -Wno-c++11-extensions -Wno-implicit-fallthrough -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -fstrict-aliasing -Wprotocol -Wdeprecated-declarations -Winvalid-offsetof -Wno-sign-conversion -Winfinite-recursion -Wmove -Wcomma -Wblock-capture-autoreleasing -Wstrict-prototypes -Wrange-loop-analysis -Wno-semicolon-before-method-body -Wunguarded-availability -index-store-path /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Index.noindex/DataStore @/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/arm64/af3fcb34312c57c0f52879cdce924b91-common-args.resp -MMD -MT dependencies -MF /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/arm64/MateEngine.d --serialize-diagnostics /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/arm64/MateEngine.dia -c /Users/runner/work/MATH-iOS/MATH-iOS/iosApp/Native/MateEngine.mm -o /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/arm64/MateEngine.o -index-unit-output-path /MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/arm64/MateEngine.o
+In file included from /Users/runner/work/MATH-iOS/MATH-iOS/iosApp/Native/MateEngine.mm:14:
+/Users/runner/work/MATH-iOS/MATH-iOS/Vendor/Headers/llama.h:1506:16: warning: parameter 'candidates' not found in the function declaration [-Wdocumentation]
+ 1506 |     /// @param candidates A vector of `llama_token_data` containing the candidate tokens, their probabilities (p), and log-odds (logit) for the current position in the generated text.
+      |                ^~~~~~~~~~
+/Users/runner/work/MATH-iOS/MATH-iOS/Vendor/Headers/llama.h:1510:16: warning: parameter 'mu' not found in the function declaration [-Wdocumentation]
+ 1510 |     /// @param mu Maximum cross-entropy. This value is initialized to be twice the target cross-entropy (`2 * tau`) and is updated in the algorithm based on the error between the target and observed surprisal.
+      |                ^~
+/Users/runner/work/MATH-iOS/MATH-iOS/Vendor/Headers/llama.h:1519:16: warning: parameter 'candidates' not found in the function declaration [-Wdocumentation]
+ 1519 |     /// @param candidates A vector of `llama_token_data` containing the candidate tokens, their probabilities (p), and log-odds (logit) for the current position in the generated text.
+      |                ^~~~~~~~~~
+/Users/runner/work/MATH-iOS/MATH-iOS/Vendor/Headers/llama.h:1519:16: note: did you mean 'seed'?
+ 1519 |     /// @param candidates A vector of `llama_token_data` containing the candidate tokens, their probabilities (p), and log-odds (logit) for the current position in the generated text.
+      |                ^~~~~~~~~~
+      |                seed
+/Users/runner/work/MATH-iOS/MATH-iOS/Vendor/Headers/llama.h:1522:16: warning: parameter 'mu' not found in the function declaration [-Wdocumentation]
+ 1522 |     /// @param mu Maximum cross-entropy. This value is initialized to be twice the target cross-entropy (`2 * tau`) and is updated in the algorithm based on the error between the target and observed surprisal.
+      |                ^~
+/Users/runner/work/MATH-iOS/MATH-iOS/Vendor/Headers/llama.h:1522:16: note: did you mean 'seed'?
+ 1522 |     /// @param mu Maximum cross-entropy. This value is initialized to be twice the target cross-entropy (`2 * tau`) and is updated in the algorithm based on the error between the target and observed surprisal.
+      |                ^~
+      |                seed
+4 warnings generated.
+
+SwiftDriverJobDiscovery normal arm64 Compiling MateLibraryView.swift, MateMathText.swift, MateModelFiles.swift, MateModels.swift (in target 'MATE' from project 'MATE')
+
+SwiftDriver\ Compilation MATE normal arm64 com.apple.xcode.tools.swift.compiler (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    builtin-Swift-Compilation -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name MATE -Onone @/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/arm64/MATE.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator -F /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator -F Vendor -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/arm64/MATE-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/arm64/MATE.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/arm64/MATE_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/MATE-generated-files.hmap -Xcc -I/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/MATE-own-target-headers.hmap -Xcc -I/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/MATE-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/MATE-project-headers.hmap -Xcc -I/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/MATH-iOS/MATH-iOS/Vendor/Headers -Xcc -I/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/arm64/MATE-Swift.h -import-objc-header /Users/runner/work/MATH-iOS/MATH-iOS/iosApp/Native/MateBridge.h -working-directory /Users/runner/work/MATH-iOS/MATH-iOS -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal x86_64 Compiling MateLibraryView.swift, MateMathText.swift, MateModelFiles.swift, MateModels.swift (in target 'MATE' from project 'MATE')
+
+SwiftDriver\ Compilation MATE normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    builtin-Swift-Compilation -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name MATE -Onone @/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/x86_64/MATE.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target x86_64-apple-ios18.0-simulator -g -module-cache-path /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator -F /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator -F Vendor -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/x86_64/MATE-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/x86_64/MATE.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/x86_64/MATE_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/MATE-generated-files.hmap -Xcc -I/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/MATE-own-target-headers.hmap -Xcc -I/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/MATE-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/MATE-project-headers.hmap -Xcc -I/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/MATH-iOS/MATH-iOS/Vendor/Headers -Xcc -I/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/DerivedSources-normal/x86_64 -Xcc -I/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/DerivedSources/x86_64 -Xcc -I/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/x86_64/MATE-Swift.h -import-objc-header /Users/runner/work/MATH-iOS/MATH-iOS/iosApp/Native/MateBridge.h -working-directory /Users/runner/work/MATH-iOS/MATH-iOS -experimental-emit-module-separately -disable-cmo
+
+Ld /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/x86_64/Binary/MATE.debug.dylib normal x86_64 (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang++ -Xlinker -reproducible -target x86_64-apple-ios18.0-simulator -dynamiclib -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -L/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator -F/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator -FVendor -filelist /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/x86_64/MATE.LinkFileList -install_name @rpath/MATE.debug.dylib -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/x86_64/MATE_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/x86_64/MATE_dependency_info.dat -stdlib\=libc++ -fobjc-arc -fobjc-link-runtime -L/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/x86_64/MATE.swiftmodule @/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/x86_64/MATE-linker-args.resp -lc++ -framework Accelerate -framework Metal -framework MetalKit -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -framework llama -o /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/x86_64/Binary/MATE.debug.dylib
+/Users/runner/work/MATH-iOS/MATH-iOS/MATE.xcodeproj: MATE: ld: warning: ignoring duplicate libraries: '-lc++'
+
+Ld /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/arm64/Binary/MATE.debug.dylib normal arm64 (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang++ -Xlinker -reproducible -target arm64-apple-ios18.0-simulator -dynamiclib -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -L/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator -F/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator -FVendor -filelist /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/arm64/MATE.LinkFileList -install_name @rpath/MATE.debug.dylib -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/arm64/MATE_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/arm64/MATE_dependency_info.dat -stdlib\=libc++ -fobjc-arc -fobjc-link-runtime -L/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/arm64/MATE.swiftmodule @/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/arm64/MATE-linker-args.resp -lc++ -framework Accelerate -framework Metal -framework MetalKit -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -framework llama -o /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/arm64/Binary/MATE.debug.dylib
+/Users/runner/work/MATH-iOS/MATH-iOS/MATE.xcodeproj: MATE: ld: warning: ignoring duplicate libraries: '-lc++'
+
+CreateUniversalBinary /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator/MATE.app/MATE.debug.dylib normal arm64\ x86_64 (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo -create /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/arm64/Binary/MATE.debug.dylib /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/x86_64/Binary/MATE.debug.dylib -output /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator/MATE.app/MATE.debug.dylib
+
+ConstructStubExecutorLinkFileList /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/MATE-ExecutorLinkFileList-normal-x86_64.txt (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    construct-stub-executor-link-file-list /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/x86_64/Binary/MATE.debug.dylib /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/MATE-ExecutorLinkFileList-normal-x86_64.txt
+note: Using stub executor library with Swift entry point. (in target 'MATE' from project 'MATE')
+
+ConstructStubExecutorLinkFileList /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/MATE-ExecutorLinkFileList-normal-arm64.txt (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    construct-stub-executor-link-file-list /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/arm64/Binary/MATE.debug.dylib /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/MATE-ExecutorLinkFileList-normal-arm64.txt
+note: Using stub executor library with Swift entry point. (in target 'MATE' from project 'MATE')
+
+Ld /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/x86_64/Binary/MATE normal x86_64 (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang++ -Xlinker -reproducible -target x86_64-apple-ios18.0-simulator -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -L/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator -F/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator -FVendor -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker @executable_path/Frameworks -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/MATE-DebugDylibPath-normal-x86_64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/MATE-DebugDylibInstallName-normal-x86_64.txt -Xlinker -filelist -Xlinker /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/MATE-ExecutorLinkFileList-normal-x86_64.txt /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/x86_64/Binary/MATE.debug.dylib -o /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/x86_64/Binary/MATE
+
+Ld /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/arm64/Binary/MATE normal arm64 (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang++ -Xlinker -reproducible -target arm64-apple-ios18.0-simulator -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -L/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator -F/Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator -FVendor -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker @executable_path/Frameworks -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/MATE-DebugDylibPath-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/MATE-DebugDylibInstallName-normal-arm64.txt -Xlinker -filelist -Xlinker /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/MATE-ExecutorLinkFileList-normal-arm64.txt /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/arm64/Binary/MATE.debug.dylib -o /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/arm64/Binary/MATE
+
+CreateUniversalBinary /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator/MATE.app/MATE normal arm64\ x86_64 (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo -create /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/arm64/Binary/MATE /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/x86_64/Binary/MATE -output /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator/MATE.app/MATE
+
+Copy /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator/MATE.app/Frameworks/llama.framework /Users/runner/work/MATH-iOS/MATH-iOS/Vendor/llama.xcframework/ios-arm64_x86_64-simulator/llama.framework (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks -remove-static-executable /Users/runner/work/MATH-iOS/MATH-iOS/Vendor/llama.xcframework/ios-arm64_x86_64-simulator/llama.framework /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator/MATE.app/Frameworks
+
+ProcessInfoPlistFile /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator/MATE.app/Info.plist /Users/runner/work/MATH-iOS/MATH-iOS/iosApp/MATE/Info.plist (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    builtin-infoPlistUtility /Users/runner/work/MATH-iOS/MATH-iOS/iosApp/MATE/Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator/MATE.app/PkgInfo -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/assetcatalog_generated_info.plist -scanforprivacyfile /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator/MATE.app/Frameworks/llama.framework -o /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator/MATE.app/Info.plist
+
+ExtractAppIntentsMetadata (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.iLL2A0/Metal.xctoolchain --module-name MATE --sdk-root /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk --xcode-version 17F113 --platform-family iOS --deployment-target 18.0 --bundle-identifier dev.mateapp.ios --output /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator/MATE.app --target-triple arm64-apple-ios18.0-simulator --target-triple x86_64-apple-ios18.0-simulator --binary-file /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator/MATE.app/MATE --dependency-file /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/arm64/MATE_dependency_info.dat --dependency-file /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/x86_64/MATE_dependency_info.dat --stringsdata-file /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --stringsdata-file /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/x86_64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/arm64/MATE.SwiftFileList --source-file-list /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/x86_64/MATE.SwiftFileList --metadata-file-list /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/MATE.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/MATE.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/arm64/MATE.SwiftConstValuesFileList --swift-const-vals-list /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/Objects-normal/x86_64/MATE.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-11-23 07:54:54.510 appintentsmetadataprocessor[2443:10640] Starting appintentsmetadataprocessor export
+2026-11-23 07:54:54.526 appintentsmetadataprocessor[2443:10640] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+CopySwiftLibs /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator/MATE.app (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator/MATE.app/MATE.debug.dylib --scan-folder /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator/MATE.app/Frameworks --scan-folder /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator/MATE.app/PlugIns --scan-folder /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator/MATE.app/SystemExtensions --scan-folder /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator/MATE.app/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.iLL2A0/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator/MATE.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os --back-deploy-swift-span
+Ignoring --strip-bitcode because --sign was not passed
+
+AppIntentsSSUTraining (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator/MATE.app/Info.plist --temp-dir-path /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/ssu --bundle-id dev.mateapp.ios --product-path /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator/MATE.app --extracted-metadata-path /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator/MATE.app/Metadata.appintents --metadata-file-list /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Intermediates.noindex/MATE.build/Debug-iphonesimulator/MATE.build/MATE.DependencyMetadataFileList --source-file /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator/MATE.app/Info.plist --archive-ssu-assets
+2026-11-23 07:54:54.587 appintentsnltrainingprocessor[2444:10653] Parsing options for appintentsnltrainingprocessor
+2026-11-23 07:54:54.588 appintentsnltrainingprocessor[2444:10653] Starting AppIntents SSU YAML Generation
+2026-11-23 07:54:54.595 appintentsnltrainingprocessor[2444:10653] No AppShortcuts found - Skipping.
+
+RegisterExecutionPolicyException /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator/MATE.app (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    builtin-RegisterExecutionPolicyException /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator/MATE.app
+
+Validate /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator/MATE.app (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    builtin-validationUtility /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator/MATE.app -shallow-bundle -infoplist-subpath Info.plist
+
+Touch /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator/MATE.app (in target 'MATE' from project 'MATE')
+    cd /Users/runner/work/MATH-iOS/MATH-iOS
+    /usr/bin/touch -c /Users/runner/work/MATH-iOS/MATH-iOS/build/DerivedData/Build/Products/Debug-iphonesimulator/MATE.app
+
+** BUILD SUCCEEDED **
+

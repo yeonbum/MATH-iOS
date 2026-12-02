@@ -56,6 +56,10 @@ if ! command -v xcodegen >/dev/null; then
   exit 4
 fi
 xcodegen generate --spec project.yml
-xcodebuild -project MATE.xcodeproj -scheme MATE -configuration Debug \
-  -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
-  -derivedDataPath build/DerivedData CODE_SIGNING_ALLOWED=NO build
+if [[ "${MATE_SKIP_SIMULATOR_BUILD:-0}" != "1" ]]; then
+  xcodebuild -project MATE.xcodeproj -scheme MATE -configuration Debug \
+    -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+    -derivedDataPath build/DerivedData CODE_SIGNING_ALLOWED=NO build
+else
+  echo '[MATE] Skipping simulator build; preparing for iPhoneOS archive.'
+fi

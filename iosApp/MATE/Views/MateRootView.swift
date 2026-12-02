@@ -9,6 +9,7 @@ struct MateRootView: View {
     @State private var selectedPhoto: PhotosPickerItem?
     @State private var pendingImage: UIImage?
     @State private var capturedImage: UIImage?
+    @State private var pendingCroppedImage: UIImage?
     @State private var showCamera = false
     @State private var activeSession: MateSession?
     @State private var showCrop = false
@@ -47,13 +48,25 @@ struct MateRootView: View {
             MateCameraPicker(image: $capturedImage)
                 .ignoresSafeArea()
         }
-        .sheet(isPresented: $showCrop) {
+        .sheet(isPresented: $showCrop, onDismiss: {
+            // Present the chat only after the crop sheet has fully disappeared.
+            // Otherwise SwiftUI may silently discard the second sheet.
+            pendingImage = nil
+            guard let cropped = pendingCroppedImage else { return }
+            pendingCroppedImage = nil
+            do {
+                activeSession = try store.create(image: cropped)
+            } catch {
+                selectionError = error.localizedDescription
+            }
+        }) {
             if let pendingImage {
-                MateCropView(image: pendingImage, onCancel: { showCrop = false }, onUse: { cropped in
+                MateCropView(image: pendingImage, onCancel: {
+                    pendingCroppedImage = nil
                     showCrop = false
-                    do {
-                        activeSession = try store.create(image: cropped)
-                    } catch { selectionError = error.localizedDescription }
+                }, onUse: { cropped in
+                    pendingCroppedImage = cropped
+                    showCrop = false
                 })
             }
         }
@@ -143,6 +156,7 @@ struct MateRootView: View {
     }
 
     private func beginCrop(_ image: UIImage) {
+        pendingCroppedImage = nil
         pendingImage = image
         showCrop = true
     }
