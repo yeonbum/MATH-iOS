@@ -10,11 +10,12 @@ struct MateCropView: View {
     private let uprightImage: UIImage
 
     // All four values are fractions of the upright image (0...1).
-    @State private var crop = CGRect(x: 0.08, y: 0.08, width: 0.84, height: 0.84)
+    @State private var crop = CGRect(x: 0, y: 0, width: 1, height: 1)
     @State private var moveStart: CGRect?
     @State private var resizeStart: CGRect?
     @State private var activeHandle: MateCropHandle?
     @State private var previewImage: UIImage?
+    @State private var confirmedImage: UIImage?
     @State private var showPreview = false
     @State private var cropError: String?
 
@@ -113,8 +114,8 @@ struct MateCropView: View {
                         .buttonStyle(.bordered)
                 }
 
-                Button(action: useSelectedRegion) {
-                    Text("이 영역으로 질문하기")
+                Button(action: previewSelectedRegion) {
+                    Text("잘린 사진 확인 후 질문하기")
                         .fontWeight(.semibold)
                         .frame(maxWidth: .infinity)
                         .frame(height: 46)
@@ -123,6 +124,15 @@ struct MateCropView: View {
                 .tint(MateStyle.indigo)
             }
             .padding(16)
+            .onAppear {
+                crop = CGRect(x: 0, y: 0, width: 1, height: 1)
+                previewImage = nil
+                confirmedImage = nil
+                cropError = nil
+                moveStart = nil
+                resizeStart = nil
+                activeHandle = nil
+            }
             .navigationTitle("문제 자르기")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -130,7 +140,12 @@ struct MateCropView: View {
                     Button("취소", action: onCancel)
                 }
             }
-            .sheet(isPresented: $showPreview) {
+            .sheet(isPresented: $showPreview, onDismiss: {
+                if let result = confirmedImage {
+                    confirmedImage = nil
+                    onUse(result)
+                }
+            }) {
                 NavigationStack {
                     VStack(spacing: 14) {
                         if let previewImage {
@@ -140,16 +155,30 @@ struct MateCropView: View {
                                 .scaledToFit()
                                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                         }
-                        Text("실제로 질문에 전달될 사진입니다.")
+                        if let previewImage, let pixels = previewImage.cgImage {
+                            Text("선택된 이미지: \(pixels.width) × \(pixels.height) 픽셀")
+                                .font(.caption.monospacedDigit())
+                                .foregroundStyle(.secondary)
+                        }
+                        Text("이 이미지가 저장되어 AI에 전달됩니다. 문제의 글과 도형이 모두 들어 있는지 확인하세요.")
                             .font(.caption)
                             .foregroundStyle(.secondary)
+                            .multilineTextAlignment(.center)
+                        Button(action: confirmSelectedRegion) {
+                            Text("이 사진으로 질문하기")
+                                .fontWeight(.semibold)
+                                .frame(maxWidth: .infinity)
+                                .frame(height: 46)
+                        }
+                        .buttonStyle(.borderedProminent)
+                        .tint(MateStyle.indigo)
                     }
                     .padding(16)
                     .navigationTitle("잘린 이미지 확인")
                     .navigationBarTitleDisplayMode(.inline)
                     .toolbar {
                         ToolbarItem(placement: .confirmationAction) {
-                            Button("돌아가기") { showPreview = false }
+                            Button("영역 다시 선택") { showPreview = false }
                         }
                     }
                 }
@@ -203,9 +232,12 @@ struct MateCropView: View {
         showPreview = true
     }
 
-    private func useSelectedRegion() {
-        guard let result = makeCroppedImage() else { return }
-        onUse(result)
+    private func confirmSelectedRegion() {
+        guard let result = previewImage else { return }
+        // Only submit after the confirmation sheet finishes dismissing.
+        // The exact bitmap shown in the sheet is sent to the image store.
+        confirmedImage = result
+        showPreview = false
     }
 
     /// Crop in CGImage pixels, never in UIKit points. The visual selection uses
