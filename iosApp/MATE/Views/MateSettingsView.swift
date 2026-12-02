@@ -6,6 +6,7 @@ struct MateSettingsView: View {
     @EnvironmentObject private var engine: MateInferenceEngine
     @AppStorage("appearance") private var appearance = "system"
     @AppStorage("answerStyle") private var answerStyle = "균형 있게"
+    @AppStorage("contextLength") private var contextLength = 8192
     @State private var importKind: MateModelFileKind = .language
     @State private var importing = false
 
@@ -15,6 +16,13 @@ struct MateSettingsView: View {
                 Picker("설명 방식", selection: $answerStyle) {
                     ForEach(MateAnswerStyle.allCases) { Text($0.rawValue).tag($0.rawValue) }
                 }
+                Picker("대화 메모리 (컨텍스트)", selection: $contextLength) {
+                    Text("절약 · 2,048 토큰").tag(2048)
+                    Text("표준 · 4,096 토큰").tag(4096)
+                    Text("긴 풀이 · 8,192 토큰").tag(8192)
+                }
+                Text("긴 풀이를 위해 기본 8,192 토큰을 사용합니다. 메모리 부족으로 앱이 종료된다면 4,096 또는 2,048로 줄인 뒤 모델을 다시 준비해 주세요.")
+                    .font(.caption).foregroundStyle(.secondary)
                 Picker("화면 테마", selection: $appearance) {
                     Text("기기 설정").tag("system")
                     Text("밝게").tag("light")
@@ -62,7 +70,8 @@ struct MateSettingsView: View {
                     guard let model = files.languagePath, let vision = files.visionPath else { return }
                     engine.load(modelURL: model, visionURL: vision,
                                 loraURL: files.loraPath,
-                                systemPromptURL: files.systemPromptPath) { _ in }
+                                systemPromptURL: files.systemPromptPath,
+                                contextLength: contextLength) { _ in }
                 } label: {
                     HStack {
                         Text(engine.busy ? "준비하는 중..." : engine.ready ? "모델 준비 완료" : "풀이 기능 준비하기")

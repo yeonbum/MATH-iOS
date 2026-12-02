@@ -10,13 +10,19 @@ struct MateChatView: View {
     let openNewFromImage: (UIImage) -> Void
 
     @AppStorage("answerStyle") private var answerStyle = "균형 있게"
+    @AppStorage("contextLength") private var contextLength = 8192
     @State private var question = ""
     @State private var streaming = ""
+    @State private var continuationID: UUID?
+    @State private var generationNotice: String?
     @State private var lastError: String?
     @State private var didStart = false
     @FocusState private var inputFocused: Bool
 
     private var session: MateSession? { store.session(sessionID) }
+    private var hasAssistantAnswer: Bool {
+        session?.messages.contains(where: { $0.role == .assistant }) ?? false
+    }
     private var canFollowUp: Bool {
         session?.messages.contains(where: { $0.role == .assistant && $0.complete }) ?? false
     }
@@ -38,12 +44,16 @@ struct MateChatView: View {
                                 .font(.caption)
                         }
                         ForEach(session?.messages ?? []) { message in
-                            MateBubble(message: message)
+                            let extending = continuationID == message.id
+                            MateBubble(message: message,
+                                       displayedText: extending ? message.text + streaming : nil,
+                                       isStreaming: extending || !message.complete)
                         }
-                        if !streaming.isEmpty {
-                            MateBubble(message: MateMessage(role: .assistant, text: streaming, complete: false))
+                        if !streaming.isEmpty && continuationID == nil {
+                            MateBubble(message: MateMessage(role: .assistant, text: streaming, complete: false),
+                                       isStreaming: true)
                         }
-                        if !canFollowUp && !engine.busy {
+                        if !hasAssistantAnswer && !engine.busy {
                             Button {
                                 startImageTurn()
                             } label: {
@@ -52,6 +62,21 @@ struct MateChatView: View {
                             }
                             .buttonStyle(.borderedProminent)
                         }
+                        if engine.canContinue(sessionID: sessionID),
+                           session?.messages.last(where: { $0.role == .assistant && !$0.complete }) != nil {
+                            Button {
+                                continueAnswer()
+                            } label: {
+                                Label("이어서 생성하기", systemImage: "text.badge.plus")
+                                    .frame(maxWidth: .infinity)
+                            }
+                            .buttonStyle(.borderedProminent)
+                        }
+                        if hasAssistantAnswer && !canFollowUp && !engine.busy &&
+                            !engine.canContinue(sessionID: sessionID) {
+                            Button("이 사진으로 다시 풀이하기") { startImageTurn() }
+                                .font(.caption)
+                        }
                         if engine.busy {
                             HStack(spacing: 10) {
                                 ProgressView()
@@ -59,6 +84,10 @@ struct MateChatView: View {
                                 Spacer()
                                 Button("취소") { engine.cancel() }.font(.caption)
                             }.padding(14).background(MateStyle.card, in: RoundedRectangle(cornerRadius: 16))
+                        }
+                        if let generationNotice {
+                            Label(generationNotice, systemImage: "info.circle")
+                                .font(.footnote).foregroundStyle(.secondary)
                         }
                         if let lastError {
                             Label(lastError, systemImage: "exclamationmark.triangle.fill")
@@ -137,6 +166,7 @@ struct MateChatView: View {
         let trimmed = question.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty, !engine.busy else { return }
         lastError = nil
+        generationNotice = nil
         question = ""
         inputFocused = false
         if !canFollowUp {
@@ -153,6 +183,7 @@ struct MateChatView: View {
         let style = MateAnswerStyle(rawValue: answerStyle) ?? .balanced
         let prompt = MatePrompt.first(style: style, trained: files.loraPath != nil)
         lastError = nil
+        generationNotice = nil
         // Always reconcile the selected model/vision/LoRA/prompt paths with the
         // native context. Native mate_load() reuses the context when unchanged.
         // Without this step, importing a LoRA after the first base-model load
@@ -161,7 +192,8 @@ struct MateChatView: View {
            let visionURL = files.visionPath {
             engine.load(modelURL: languageURL, visionURL: visionURL,
                         loraURL: files.loraPath,
-                        systemPromptURL: files.systemPromptPath) { success in
+                        systemPromptURL: files.systemPromptPath,
+                        contextLength: contextLength) { success in
                 if success {
                     request(prompt: prompt, followUp: false)
                 } else {
@@ -175,6 +207,24 @@ struct MateChatView: View {
         }
     }
 
+    private var answerTokenBudget: Int {
+        switch MateAnswerStyle(rawValue: answerStyle) ?? .balanced {
+        case .concise: return 1024
+        case .balanced: return 2048
+        case .detailed: return 3584
+        }
+    }
+
+    private func describe(_ reason: MateFinishReason) -> String? {
+        switch reason {
+        case .eos: return nil
+        case .tokenLimit:
+            return "답변이 길어서 잠시 멈췄습니다. ‘이어서 생성하기’를 누르면 같은 답변을 계속 작성합니다."
+        case .contextLimit:
+            return "모델의 대화 메모리(KV 컨텍스트)가 가득 찼습니다. 설정에서 컨텍스트를 늘리거나 이 사진으로 다시 풀이해 주세요."
+        }
+    }
+
     private func request(prompt: String, followUp: Bool) {
         guard let session else { return }
         guard files.languagePath != nil && files.visionPath != nil else {
@@ -185,24 +235,56 @@ struct MateChatView: View {
             lastError = "설정에서 '풀이 기능 준비하기'를 먼저 실행해 주세요."
             return
         }
+        continuationID = nil
         streaming = ""
         lastError = nil
+        generationNotice = nil
         engine.generate(sessionID: sessionID, imageURL: store.imageURL(for: session), prompt: prompt,
-                        followUp: followUp, maxTokens: 512, onToken: { part in
+                        followUp: followUp, maxTokens: answerTokenBudget, onToken: { part in
             streaming += part
         }, completion: { result in
+            let text = streaming
             switch result {
-            case .success:
-                if !streaming.isEmpty {
-                    store.addMessage(MateMessage(role: .assistant, text: streaming), to: sessionID)
-                    if !followUp { store.rename(sessionID, suggestTitle(streaming)) }
+            case .success(let outcome):
+                if !text.isEmpty {
+                    store.addMessage(MateMessage(role: .assistant, text: text,
+                                                 complete: outcome.reason == .eos), to: sessionID)
+                    if !followUp { store.rename(sessionID, suggestTitle(text)) }
+                } else {
+                    generationNotice = "모델이 답변을 출력하지 않았습니다. 다시 분석해 주세요."
                 }
+                if !text.isEmpty { generationNotice = describe(outcome.reason) }
             case .failure(let err):
-                if !streaming.isEmpty {
-                    store.addMessage(MateMessage(role: .assistant, text: streaming, complete: false), to: sessionID)
+                if !text.isEmpty {
+                    store.addMessage(MateMessage(role: .assistant, text: text, complete: false), to: sessionID)
                 }
                 lastError = err.localizedDescription
             }
+            streaming = ""
+        })
+    }
+
+    private func continueAnswer() {
+        guard !engine.busy, engine.canContinue(sessionID: sessionID),
+              let partial = session?.messages.last(where: { $0.role == .assistant && !$0.complete }) else { return }
+        continuationID = partial.id
+        streaming = ""
+        lastError = nil
+        generationNotice = nil
+        engine.continueGeneration(sessionID: sessionID, maxTokens: 2048, onToken: { part in
+            streaming += part
+        }, completion: { result in
+            let combined = partial.text + streaming
+            switch result {
+            case .success(let outcome):
+                store.updateMessage(partial.id, in: sessionID, text: combined,
+                                    complete: outcome.reason == .eos)
+                generationNotice = describe(outcome.reason)
+            case .failure(let error):
+                store.updateMessage(partial.id, in: sessionID, text: combined, complete: false)
+                lastError = error.localizedDescription
+            }
+            continuationID = nil
             streaming = ""
         })
     }
@@ -215,6 +297,8 @@ struct MateChatView: View {
 
 private struct MateBubble: View {
     let message: MateMessage
+    var displayedText: String? = nil
+    var isStreaming = false
 
     var body: some View {
         HStack {
@@ -224,7 +308,7 @@ private struct MateBubble: View {
                     .font(.caption.bold())
                     .foregroundStyle(.secondary)
                 if message.role == .assistant {
-                    MateMathText(text: message.text)
+                    MateMathText(text: displayedText ?? message.text, isStreaming: isStreaming)
                 } else {
                     Text(message.text).font(.body).textSelection(.enabled)
                 }

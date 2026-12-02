@@ -27,6 +27,7 @@ mtmd_context *vision = nullptr;
 llama_adapter_lora *lora_adapter = nullptr;
 llama_pos chat_pos = 0;
 bool chat_ready = false;
+bool may_continue = false;
 int context_limit = 2048;
 std::string model_path, vision_path, lora_path, prompt_path, system_instructions;
 thread_local std::string result;
@@ -40,6 +41,7 @@ bool file_exists(const char *path) {
 
 void unload_locked() {
     chat_ready = false;
+    may_continue = false;
     chat_pos = 0;
     if (vision) { mtmd_free(vision); vision = nullptr; }
     if (ctx) { llama_free(ctx); ctx = nullptr; }
@@ -132,6 +134,7 @@ std::string decode_tokens(llama_pos &pos, int max_tokens,
     std::string pending;
     int count = 0;
     bool eos = false;
+    may_continue = false;
     for (; count < max_tokens && pos + 1 < context_limit; ++count) {
         if (cancelled.load()) { chat_ready = false; return "CANCELLED"; }
         llama_token tok = llama_sampler_sample(sampler.get(), ctx, -1);
@@ -158,7 +161,10 @@ std::string decode_tokens(llama_pos &pos, int max_tokens,
         ++pos;
     }
     chat_ready = true;
-    return std::string("OK: generated=") + std::to_string(count) + (eos ? "; EOS" : "; limit");
+    const bool context_full = !eos && pos + 1 >= context_limit;
+    may_continue = !eos && !context_full && count >= max_tokens;
+    const char *reason = eos ? "; eos" : context_full ? "; context_limit" : "; token_limit";
+    return std::string("OK: generated=") + std::to_string(count) + reason;
 }
 
 std::string first_locked(const char *image_path, const char *question, int max_tokens,
@@ -166,9 +172,10 @@ std::string first_locked(const char *image_path, const char *question, int max_t
     if (!model || !ctx || !vision) return "ERROR: Model not loaded";
     if (!file_exists(image_path)) return "ERROR: Image file not found";
     if (!question || !*question) return "ERROR: Empty question";
-    if (max_tokens < 1 || max_tokens > 2048) return "ERROR: Invalid token limit";
+    if (max_tokens < 1 || max_tokens > 4096) return "ERROR: Invalid token limit";
     cancelled = false;
     chat_ready = false;
+    may_continue = false;
     chat_pos = 0;
     llama_memory_clear(llama_get_memory(ctx), true);
 
@@ -224,10 +231,14 @@ std::string follow_locked(const char *question, int max_tokens,
                           mate_token_callback callback, void *user_data) {
     if (!model || !ctx || !vision || !chat_ready) return "ERROR: First answer not ready";
     if (!question || !*question) return "ERROR: Empty question";
-    if (max_tokens < 1 || max_tokens > 2048) return "ERROR: Invalid token limit";
+    if (max_tokens < 1 || max_tokens > 4096) return "ERROR: Invalid token limit";
     cancelled = false;
+    may_continue = false;
     auto ids = tokenize(next_prompt(question));
-    if (chat_pos + static_cast<int>(ids.size()) + max_tokens + 1 >= context_limit) {
+    // A full requested output budget need not fit in the context up front.
+    // decode_tokens will stop safely at the actual KV-cache boundary.
+    if (chat_pos + static_cast<int>(ids.size()) + 2 >= context_limit) {
+        may_continue = false;
         return "ERROR: Context full. Start a new problem.";
     }
     Batch batch(llama_batch_ext_init(ctx), &llama_batch_ext_free);
@@ -263,8 +274,10 @@ extern "C" const char *mate_load(const char *llm_file, const char *mmproj_file,
     if (!file_exists(llm_file) || !file_exists(mmproj_file)) return failed("GGUF file missing");
     if (!requested_lora.empty() && !file_exists(lora_file)) return failed("LoRA GGUF file missing");
     if (!requested_prompt.empty() && !file_exists(system_prompt_file)) return failed("system_prompt.txt missing");
+    const int requested_context = std::clamp<int>(nctx, 512, 8192);
     if (model && ctx && vision && model_path == llm_file && vision_path == mmproj_file &&
-        lora_path == requested_lora && prompt_path == requested_prompt) {
+        lora_path == requested_lora && prompt_path == requested_prompt &&
+        context_limit == requested_context) {
         return success(requested_lora.empty() ? "OK: reused base model" : "OK: reused trained LoRA model");
     }
     unload_locked();
@@ -279,7 +292,7 @@ extern "C" const char *mate_load(const char *llm_file, const char *mmproj_file,
         model = llama_model_load_from_file(llm_file, mp);
         if (!model) { unload_locked(); return failed("LLM load failed"); }
         llama_context_params cp = llama_context_default_params();
-        cp.n_ctx = static_cast<uint32_t>(std::clamp<int>(nctx, 512, 2048));
+        cp.n_ctx = static_cast<uint32_t>(requested_context);
         cp.n_batch = 512;
         cp.n_ubatch = 256;
         cp.n_threads = std::clamp<int>(nthreads, 1, 8);
@@ -347,6 +360,20 @@ extern "C" const char *mate_followup(const char *question, int32_t max_tokens,
     std::lock_guard<std::mutex> lock(mutex_);
     try { return success(follow_locked(question, max_tokens, cb, user)); }
     catch (const std::exception &e) { chat_ready = false; return success(std::string("ERROR: ") + e.what()); }
+}
+extern "C" const char *mate_continue(int32_t max_tokens, mate_token_callback cb, void *user) {
+    std::lock_guard<std::mutex> lock(mutex_);
+    if (!model || !ctx || !chat_ready || !may_continue) {
+        return failed("No unfinished assistant response available to continue");
+    }
+    if (max_tokens < 1 || max_tokens > 4096) return failed("Invalid token limit");
+    cancelled = false;
+    try { return success(decode_tokens(chat_pos, max_tokens, cb, user)); }
+    catch (const std::exception &e) {
+        may_continue = false;
+        chat_ready = false;
+        return success(std::string("ERROR: ") + e.what());
+    }
 }
 extern "C" void mate_cancel(void) { cancelled = true; }
 extern "C" void mate_unload(void) { std::lock_guard<std::mutex> lock(mutex_); unload_locked(); }

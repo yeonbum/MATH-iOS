@@ -1,27 +1,41 @@
 import SwiftUI
 import WebKit
 
-/// KaTeX is bundled by scripts/install_katex.sh; plain-text fallback remains readable.
+/// Keep streaming text in native SwiftUI. Creating/reloading a WKWebView for
+/// every token causes dark flashes, flickering and expensive relayouts.
+/// Render KaTeX only once the assistant turn is no longer streaming.
 struct MateMathText: View {
     let text: String
-    @State private var height: CGFloat = 70
+    var isStreaming = false
+    @State private var height: CGFloat = 60
+
+    private var containsMath: Bool {
+        text.contains("\\(") || text.contains("\\[") || text.contains("$$")
+    }
 
     var body: some View {
-        if Bundle.main.url(forResource: "katex.min", withExtension: "js", subdirectory: "katex") != nil,
-           text.contains("\\(") || text.contains("\\[") || text.contains("$$") {
+        if !isStreaming,
+           containsMath,
+           Bundle.main.url(forResource: "katex.min", withExtension: "js", subdirectory: "katex") != nil {
             MateMathWeb(text: text, height: $height)
-                .frame(height: min(840, max(50, height)))
+                // The old 840pt maximum clipped longer solutions.
+                .frame(height: max(50, height))
         } else {
-            Text(text).font(.body).textSelection(.enabled)
+            Text(text)
+                .font(.body)
+                .foregroundStyle(.primary)
+                .textSelection(.enabled)
         }
     }
 }
 
 private struct MateMathWeb: UIViewRepresentable {
+    @Environment(\.colorScheme) private var colorScheme
     let text: String
     @Binding var height: CGFloat
 
     func makeCoordinator() -> Coordinator { Coordinator(height: $height) }
+
     func makeUIView(context: Context) -> WKWebView {
         let config = WKWebViewConfiguration()
         let content = WKUserContentController()
@@ -29,43 +43,94 @@ private struct MateMathWeb: UIViewRepresentable {
         config.userContentController = content
         let view = WKWebView(frame: .zero, configuration: config)
         view.backgroundColor = .clear
+        view.underPageBackgroundColor = .clear
+        view.scrollView.backgroundColor = .clear
         view.isOpaque = false
-        view.scrollView.isScrollEnabled = true
+        // The surrounding SwiftUI ScrollView owns all vertical scrolling.
+        view.scrollView.isScrollEnabled = false
         view.scrollView.bounces = false
         return view
     }
+
     func updateUIView(_ view: WKWebView, context: Context) {
-        guard context.coordinator.previous != text else { return }
-        context.coordinator.previous = text
+        let dark = colorScheme == .dark
+        view.overrideUserInterfaceStyle = dark ? .dark : .light
+        guard context.coordinator.previousText != text || context.coordinator.previousDark != dark else {
+            return
+        }
+        context.coordinator.previousText = text
+        context.coordinator.previousDark = dark
+
         let escaped = text
             .replacingOccurrences(of: "&", with: "&amp;")
             .replacingOccurrences(of: "<", with: "&lt;")
             .replacingOccurrences(of: ">", with: "&gt;")
+        let ink = dark ? "#F4F5FA" : "#202436"
+        let scheme = dark ? "dark" : "light"
         let html = """
-        <!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+        <!DOCTYPE html><html><head>
+        <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+        <meta name="color-scheme" content="light dark">
         <link rel="stylesheet" href="katex/katex.min.css">
-        <style>html,body{margin:0;background:transparent;color:#202436;font:16px -apple-system,BlinkMacSystemFont,sans-serif} body{overflow-wrap:anywhere} pre{white-space:pre-wrap;line-height:1.55} .katex-display{overflow-x:auto;overflow-y:hidden}</style>
-        </head><body><pre id="answer">\(escaped)</pre>
-        <script src="katex/katex.min.js"></script><script src="katex/auto-render.min.js"></script>
+        <style>
+          html { color-scheme: \(scheme); }
+          html, body { margin:0; padding:0; background:transparent !important;
+            color:\(ink) !important; font:16px -apple-system,BlinkMacSystemFont,sans-serif; }
+          body { overflow-wrap:anywhere; }
+          pre { margin:0; padding:0 0 3px; white-space:pre-wrap; overflow-wrap:anywhere;
+            font:inherit; line-height:1.55; color:inherit; }
+          .katex { color:inherit; }
+          .katex-display { overflow-x:auto; overflow-y:hidden; padding:2px 0; }
+        </style></head>
+        <body><pre id="answer">\(escaped)</pre>
+        <script src="katex/katex.min.js"></script>
+        <script src="katex/auto-render.min.js"></script>
         <script>
-        if(typeof renderMathInElement === 'function') {
-          renderMathInElement(document.getElementById('answer'), {
-            delimiters:[{left:'\\\\(',right:'\\\\)',display:false},{left:'\\\\[',right:'\\\\]',display:true},{left:'$$',right:'$$',display:true}],throwOnError:false
-          });
-        }
-        function report(){window.webkit.messageHandlers.height.postMessage(Math.min(840,document.documentElement.scrollHeight+12));}
-        setTimeout(report,180); setTimeout(report,500);
+          const answer = document.getElementById('answer');
+          if (typeof renderMathInElement === 'function') {
+            renderMathInElement(answer, {
+              delimiters: [
+                {left:'\\\\(', right:'\\\\)', display:false},
+                {left:'\\\\[', right:'\\\\]', display:true},
+                {left:'$$', right:'$$', display:true}
+              ], throwOnError:false
+            });
+          }
+          function reportHeight() {
+            const measured = Math.ceil(Math.max(
+              answer.getBoundingClientRect().height,
+              answer.scrollHeight, document.body.scrollHeight,
+              document.documentElement.scrollHeight
+            )) + 4;
+            if (Number.isFinite(measured)) {
+              window.webkit.messageHandlers.height.postMessage(Math.max(50, measured));
+            }
+          }
+          new ResizeObserver(reportHeight).observe(answer);
+          window.addEventListener('load', reportHeight);
+          requestAnimationFrame(reportHeight);
+          setTimeout(reportHeight, 180);
+          setTimeout(reportHeight, 600);
         </script></body></html>
         """
         view.loadHTMLString(html, baseURL: Bundle.main.resourceURL)
     }
+
     final class Coordinator: NSObject, WKScriptMessageHandler {
         @Binding var height: CGFloat
-        var previous: String?
+        var previousText: String?
+        var previousDark: Bool?
+
         init(height: Binding<CGFloat>) { _height = height }
+
         func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
-            guard let h = message.body as? Double else { return }
-            DispatchQueue.main.async { self.height = CGFloat(h) }
+            guard let raw = message.body as? NSNumber else { return }
+            let measured = CGFloat(truncating: raw)
+            guard measured.isFinite, measured >= 50 else { return }
+            DispatchQueue.main.async { [weak self] in
+                guard let self else { return }
+                if abs(self.height - measured) > 1 { self.height = measured }
+            }
         }
     }
 }

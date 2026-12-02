@@ -14,6 +14,8 @@ const char *mate_generate_image(const char *image_file, const char *question,
                                 int32_t max_tokens, mate_token_callback callback, void *user_data);
 const char *mate_followup(const char *question, int32_t max_tokens,
                           mate_token_callback callback, void *user_data);
+// Continue the assistant turn at the current KV-cache position, without a new user prompt.
+const char *mate_continue(int32_t max_tokens, mate_token_callback callback, void *user_data);
 void mate_cancel(void);
 void mate_unload(void);
 #ifdef __cplusplus
