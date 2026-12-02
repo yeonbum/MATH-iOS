@@ -6,10 +6,14 @@ import UniformTypeIdentifiers
 final class MateModelFiles: ObservableObject {
     @Published var languagePath: URL?
     @Published var visionPath: URL?
+    @Published var loraPath: URL?
+    @Published var systemPromptPath: URL?
     @Published var busy = false
     @Published var message = ""
     @Published private(set) var languageStatus = "검사 전"
     @Published private(set) var visionStatus = "검사 전"
+    @Published private(set) var loraStatus = "검사 전"
+    @Published private(set) var promptStatus = "검사 전"
     @Published private(set) var bundleDiagnostic = ""
 
     private let folder: URL
@@ -26,16 +30,26 @@ final class MateModelFiles: ObservableObject {
         let fm = FileManager.default
         let importedLanguage = importedURL(for: "mate.languageGGUF")
         let importedVision = importedURL(for: "mate.visionGGUF")
+        let importedLora = importedURL(for: "mate.loraGGUF")
+        let importedPrompt = importedURL(for: "mate.systemPromptTXT")
         let bundledLanguage = bundledURL(named: "language.gguf")
         let bundledVision = bundledURL(named: "vision.gguf")
+        let bundledLora = bundledURL(named: "adapter.gguf")
+        let bundledPrompt = bundledURL(named: "system_prompt.txt")
 
         languagePath = importedLanguage ?? bundledLanguage
         visionPath = importedVision ?? bundledVision
+        loraPath = importedLora ?? bundledLora
+        systemPromptPath = importedPrompt ?? bundledPrompt
 
         languageStatus = status(path: languagePath, imported: importedLanguage != nil,
                                 expected: "Models/language.gguf")
         visionStatus = status(path: visionPath, imported: importedVision != nil,
                               expected: "Models/vision.gguf")
+        loraStatus = status(path: loraPath, imported: importedLora != nil,
+                            expected: "Models/adapter.gguf (선택)")
+        promptStatus = status(path: systemPromptPath, imported: importedPrompt != nil,
+                              expected: "Models/system_prompt.txt (선택)")
 
         let modelsDirectory = Bundle.main.bundleURL.appendingPathComponent("Models", isDirectory: true)
         let names = (try? fm.contentsOfDirectory(atPath: modelsDirectory.path)) ?? []
@@ -51,14 +65,11 @@ final class MateModelFiles: ObservableObject {
     }
 
     private func bundledURL(named name: String) -> URL? {
-        let stem = String(name.dropLast(5)) // remove '.gguf'
         let candidates: [URL?] = [
-            // Explicit path is more robust for an IPA modified after xcodebuild.
             Bundle.main.bundleURL.appendingPathComponent("Models", isDirectory: true)
                 .appendingPathComponent(name),
             Bundle.main.resourceURL?.appendingPathComponent("Models", isDirectory: true)
-                .appendingPathComponent(name),
-            Bundle.main.url(forResource: stem, withExtension: "gguf", subdirectory: "Models")
+                .appendingPathComponent(name)
         ]
         return candidates.compactMap { $0 }.first(where: isValidFile)
     }
@@ -80,19 +91,21 @@ final class MateModelFiles: ObservableObject {
         return (imported ? "사용자 파일" : "앱 내장") + " 인식됨 · " + size
     }
 
-    func install(from pickedURL: URL, forVision: Bool) {
+    func install(from pickedURL: URL, kind: MateModelFileKind) {
         guard !busy else { return }
         busy = true
         message = "파일을 가져오는 중입니다."
-        // Preserve original filename and bytes (both Qwen 4B quantization variants supported).
         let target = folder.appendingPathComponent(pickedURL.lastPathComponent)
-        // Copy on a utility queue; memory is not loaded into a single Data buffer.
         DispatchQueue.global(qos: .utility).async {
             let scoped = pickedURL.startAccessingSecurityScopedResource()
             defer { if scoped { pickedURL.stopAccessingSecurityScopedResource() } }
             do {
-                guard pickedURL.pathExtension.lowercased() == "gguf" else {
-                    throw MateFileError.notGGUF
+                guard pickedURL.pathExtension.lowercased() == kind.extensionName else {
+                    throw MateFileError.invalidExtension
+                }
+                if kind == .systemPrompt {
+                    let size = (try FileManager.default.attributesOfItem(atPath: pickedURL.path)[.size] as? NSNumber)?.int64Value ?? 0
+                    guard size > 0 && size <= 16384 else { throw MateFileError.invalidPromptSize }
                 }
                 let tmp = target.deletingLastPathComponent().appendingPathComponent(UUID().uuidString + ".partial")
                 try FileManager.default.copyItem(at: pickedURL, to: tmp)
@@ -102,10 +115,10 @@ final class MateModelFiles: ObservableObject {
                     try FileManager.default.moveItem(at: tmp, to: target)
                 }
                 DispatchQueue.main.async { [weak self] in
-                    UserDefaults.standard.set(target.lastPathComponent, forKey: forVision ? "mate.visionGGUF" : "mate.languageGGUF")
+                    UserDefaults.standard.set(target.lastPathComponent, forKey: kind.defaultsKey)
                     self?.busy = false
                     self?.refresh()
-                    self?.message = "파일을 가져왔습니다."
+                    self?.message = "파일을 가져왔습니다. 모델이 로딩된 상태라면 다시 준비해 주세요."
                 }
             } catch {
                 DispatchQueue.main.async { [weak self] in
@@ -115,9 +128,30 @@ final class MateModelFiles: ObservableObject {
             }
         }
     }
+
+}
+
+enum MateModelFileKind {
+    case language, vision, lora, systemPrompt
+
+    var defaultsKey: String {
+        switch self {
+        case .language: "mate.languageGGUF"
+        case .vision: "mate.visionGGUF"
+        case .lora: "mate.loraGGUF"
+        case .systemPrompt: "mate.systemPromptTXT"
+        }
+    }
+
+    var extensionName: String { self == .systemPrompt ? "txt" : "gguf" }
 }
 
 enum MateFileError: LocalizedError {
-    case notGGUF
-    var errorDescription: String? { "GGUF 파일을 선택해 주세요." }
+    case invalidExtension, invalidPromptSize
+    var errorDescription: String? {
+        switch self {
+        case .invalidExtension: "GGUF 모델 또는 TXT 시스템 프롬프트를 선택해 주세요."
+        case .invalidPromptSize: "시스템 프롬프트는 1~16384바이트 TXT 파일이어야 합니다."
+        }
+    }
 }

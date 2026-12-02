@@ -6,6 +6,7 @@
 #include <atomic>
 #include <cstdio>
 #include <fstream>
+#include <iterator>
 #include <memory>
 #include <mutex>
 #include <stdexcept>
@@ -23,10 +24,11 @@ std::once_flag backend_once;
 llama_model *model = nullptr;
 llama_context *ctx = nullptr;
 mtmd_context *vision = nullptr;
+llama_adapter_lora *lora_adapter = nullptr;
 llama_pos chat_pos = 0;
 bool chat_ready = false;
 int context_limit = 2048;
-std::string model_path, vision_path;
+std::string model_path, vision_path, lora_path, prompt_path, system_instructions;
 thread_local std::string result;
 
 const char* success(std::string value) { result = std::move(value); return result.c_str(); }
@@ -41,8 +43,9 @@ void unload_locked() {
     chat_pos = 0;
     if (vision) { mtmd_free(vision); vision = nullptr; }
     if (ctx) { llama_free(ctx); ctx = nullptr; }
+    if (lora_adapter) { llama_adapter_lora_free(lora_adapter); lora_adapter = nullptr; }
     if (model) { llama_model_free(model); model = nullptr; }
-    model_path.clear(); vision_path.clear();
+    model_path.clear(); vision_path.clear(); lora_path.clear(); prompt_path.clear(); system_instructions.clear();
 }
 
 using Chunks = std::unique_ptr<mtmd_input_chunks, decltype(&mtmd_input_chunks_free)>;
@@ -94,7 +97,10 @@ Sampler make_sampler() {
 // This ChatML wrapper is Qwen3-VL-specific, unlike common/chat.h on Android.
 // Validate tokenization against the model's own chat template on first macOS CI/device run.
 std::string initial_prompt(const std::string &question) {
-    return "<|im_start|>user\n" + std::string(mtmd_default_marker()) + question +
+    // Exact training system_prompt.txt, if supplied, goes into the system turn.
+    const std::string system = system_instructions.empty() ? "" :
+        "<|im_start|>system\n" + system_instructions + "<|im_end|>\n";
+    return system + "<|im_start|>user\n" + std::string(mtmd_default_marker()) + question +
            "<|im_end|>\n<|im_start|>assistant\n";
 }
 std::string next_prompt(const std::string &question) {
@@ -249,11 +255,17 @@ std::string follow_locked(const char *question, int max_tokens,
 } // namespace
 
 extern "C" const char *mate_load(const char *llm_file, const char *mmproj_file,
+                                 const char *lora_file, const char *system_prompt_file,
                                  int32_t nctx, int32_t nthreads, int32_t nthreads_batch) {
     std::lock_guard<std::mutex> lock(mutex_);
+    const std::string requested_lora = lora_file ? lora_file : "";
+    const std::string requested_prompt = system_prompt_file ? system_prompt_file : "";
     if (!file_exists(llm_file) || !file_exists(mmproj_file)) return failed("GGUF file missing");
-    if (model && ctx && vision && model_path == llm_file && vision_path == mmproj_file) {
-        return success("OK: reused loaded model");
+    if (!requested_lora.empty() && !file_exists(lora_file)) return failed("LoRA GGUF file missing");
+    if (!requested_prompt.empty() && !file_exists(system_prompt_file)) return failed("system_prompt.txt missing");
+    if (model && ctx && vision && model_path == llm_file && vision_path == mmproj_file &&
+        lora_path == requested_lora && prompt_path == requested_prompt) {
+        return success(requested_lora.empty() ? "OK: reused base model" : "OK: reused trained LoRA model");
     }
     unload_locked();
     cancelled = false;
@@ -281,6 +293,24 @@ extern "C" const char *mate_load(const char *llm_file, const char *mmproj_file,
         ctx = llama_init_from_model(model, cp);
         if (!ctx) { unload_locked(); return failed("Context load failed"); }
         context_limit = static_cast<int>(llama_n_ctx(ctx));
+        if (!requested_lora.empty()) {
+            lora_adapter = llama_adapter_lora_init(model, lora_file);
+            if (!lora_adapter) { unload_locked(); return failed("LoRA load failed: incompatible or invalid adapter"); }
+            float scale = 1.0f;
+            if (llama_set_adapters_lora(ctx, &lora_adapter, 1, &scale) != 0) {
+                unload_locked(); return failed("LoRA activation failed");
+            }
+        }
+        if (!requested_prompt.empty()) {
+            std::ifstream input(system_prompt_file, std::ios::binary);
+            if (!input) { unload_locked(); return failed("system_prompt.txt unreadable"); }
+            system_instructions.assign(std::istreambuf_iterator<char>(input), std::istreambuf_iterator<char>());
+            if (system_instructions.empty() || system_instructions.size() > 16384) {
+                unload_locked(); return failed("system_prompt.txt must be 1-16384 bytes");
+            }
+            // Remove optional UTF-8 BOM without changing the training prompt content.
+            if (system_instructions.compare(0, 3, "\xEF\xBB\xBF") == 0) system_instructions.erase(0, 3);
+        }
         mtmd_context_params vp = mtmd_context_params_default();
         vp.use_gpu = true; // Metal vision encoder
         vp.n_threads = std::clamp<int>(nthreads_batch, 1, 8);
@@ -294,7 +324,10 @@ extern "C" const char *mate_load(const char *llm_file, const char *mmproj_file,
             unload_locked(); return failed("mmproj load failed/incompatible");
         }
         model_path = llm_file; vision_path = mmproj_file;
-        return success("OK: loaded same GGUF files; Metal vision enabled");
+        lora_path = requested_lora; prompt_path = requested_prompt;
+        return success(requested_lora.empty()
+            ? "OK: base GGUF + mmproj loaded"
+            : ("OK: base GGUF + LoRA activated (scale=1.0) + mmproj loaded"));
     } catch (const std::exception &ex) {
         unload_locked();
         return success(std::string("ERROR: ") + ex.what());

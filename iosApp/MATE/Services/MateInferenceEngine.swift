@@ -7,29 +7,41 @@ final class MateInferenceEngine: ObservableObject {
     @Published private(set) var ready = false
     @Published private(set) var stage = ""
     @Published private(set) var errorMessage: String?
+    @Published private(set) var loadStatus = ""
 
     private let queue = DispatchQueue(label: "dev.mateapp.inference", qos: .userInitiated)
     private var tokenSink: ((String) -> Void)?
     private var activeSession: UUID?
     private var loadedPair: (String, String)?
 
-    func load(modelURL: URL, visionURL: URL, completion: @escaping (Bool) -> Void) {
+    func load(modelURL: URL, visionURL: URL, loraURL: URL? = nil,
+              systemPromptURL: URL? = nil, completion: @escaping (Bool) -> Void) {
         guard !busy else { completion(false); return }
         busy = true
         stage = "모델을 준비하고 있어요"
         errorMessage = nil
+        loadStatus = ""
         let model = modelURL.path
         let vision = visionURL.path
+        let lora = loraURL?.path ?? ""
+        let systemPrompt = systemPromptURL?.path ?? ""
         queue.async { [weak self] in
             guard let self else { return }
             let result = model.withCString { m in
-                vision.withCString { v in String(cString: mate_load(m, v, 2048, 4, 8)) }
+                vision.withCString { v in
+                    lora.withCString { l in
+                        systemPrompt.withCString { p in
+                            String(cString: mate_load(m, v, l, p, 2048, 4, 8))
+                        }
+                    }
+                }
             }
             DispatchQueue.main.async {
                 self.busy = false
                 self.ready = result.hasPrefix("OK:")
                 self.loadedPair = self.ready ? (model, vision) : nil
                 if !self.ready { self.errorMessage = result }
+                self.loadStatus = result
                 self.stage = ""
                 completion(self.ready)
             }

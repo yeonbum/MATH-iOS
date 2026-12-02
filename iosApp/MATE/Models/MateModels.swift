@@ -35,9 +35,14 @@ enum MateAnswerStyle: String, CaseIterable, Identifiable {
 }
 
 enum MatePrompt {
-    static func first(style: MateAnswerStyle) -> String {
-        "이미지 속 문제나 질문에 한국어 존댓말로 자연스럽게 답해 주세요. " +
-        "필요한 풀이와 근거를 이해하기 쉽게 설명해 주세요. " + style.instruction +
-        " 수식은 \\(...\\) 또는 \\[...\\]로 표시하고 \\boxed는 사용하지 마세요."
+    static func first(style: MateAnswerStyle, trained: Bool = false) -> String {
+        if trained {
+            // The exact training system prompt is supplied separately when available.
+            return "이미지 속 수학 문제를 한국어로 단계별 풀이해 주세요. " + style.instruction +
+                " 문제 정리, 풀이, 정답 순서로 설명하고 최종 답은 \\boxed{답} 형식으로 마무리해 주세요."
+        }
+        return "이미지 속 문제나 질문에 한국어 존댓말로 자연스럽게 답해 주세요. " +
+            "필요한 풀이와 근거를 이해하기 쉽게 설명해 주세요. " + style.instruction +
+            " 수식은 \\(...\\) 또는 \\[...\\]로 표시하고 \\boxed는 사용하지 마세요."
     }
 }

@@ -151,13 +151,17 @@ struct MateChatView: View {
         guard session != nil, !engine.busy else { return }
         files.refresh()
         let style = MateAnswerStyle(rawValue: answerStyle) ?? .balanced
-        let prompt = MatePrompt.first(style: style)
+        let prompt = MatePrompt.first(style: style, trained: files.loraPath != nil)
         lastError = nil
-        if engine.ready {
-            request(prompt: prompt, followUp: false)
-        } else if let languageURL = files.languagePath,
-                  let visionURL = files.visionPath {
-            engine.load(modelURL: languageURL, visionURL: visionURL) { success in
+        // Always reconcile the selected model/vision/LoRA/prompt paths with the
+        // native context. Native mate_load() reuses the context when unchanged.
+        // Without this step, importing a LoRA after the first base-model load
+        // would silently continue using the old base-only context.
+        if let languageURL = files.languagePath,
+           let visionURL = files.visionPath {
+            engine.load(modelURL: languageURL, visionURL: visionURL,
+                        loraURL: files.loraPath,
+                        systemPromptURL: files.systemPromptPath) { success in
                 if success {
                     request(prompt: prompt, followUp: false)
                 } else {

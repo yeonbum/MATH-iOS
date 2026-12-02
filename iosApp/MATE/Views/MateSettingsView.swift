@@ -6,7 +6,7 @@ struct MateSettingsView: View {
     @EnvironmentObject private var engine: MateInferenceEngine
     @AppStorage("appearance") private var appearance = "system"
     @AppStorage("answerStyle") private var answerStyle = "균형 있게"
-    @State private var importVision = false
+    @State private var importKind: MateModelFileKind = .language
     @State private var importing = false
 
     var body: some View {
@@ -30,7 +30,7 @@ struct MateSettingsView: View {
                 }
                 Text(files.languageStatus)
                     .font(.caption).foregroundStyle(.secondary)
-                Button("언어 모델 교체 또는 직접 가져오기") { importVision = false; importing = true }
+                Button("언어 모델 교체 또는 직접 가져오기") { importKind = .language; importing = true }
                 HStack {
                     Label("이미지 모델", systemImage: "photo")
                     Spacer()
@@ -39,10 +39,30 @@ struct MateSettingsView: View {
                 }
                 Text(files.visionStatus)
                     .font(.caption).foregroundStyle(.secondary)
-                Button("이미지 모델 교체 또는 직접 가져오기") { importVision = true; importing = true }
+                Button("이미지 모델 교체 또는 직접 가져오기") { importKind = .vision; importing = true }
+                HStack {
+                    Label("학습 LoRA", systemImage: "function")
+                    Spacer()
+                    Image(systemName: files.loraPath == nil ? "circle.dashed" : "checkmark.circle.fill")
+                        .foregroundStyle(files.loraPath == nil ? Color.secondary : Color.green)
+                }
+                Text(files.loraStatus)
+                    .font(.caption).foregroundStyle(.secondary)
+                Button("학습 LoRA(B120) 가져오기") { importKind = .lora; importing = true }
+                HStack {
+                    Label("학습 시스템 프롬프트", systemImage: "text.alignleft")
+                    Spacer()
+                    Image(systemName: files.systemPromptPath == nil ? "circle.dashed" : "checkmark.circle.fill")
+                        .foregroundStyle(files.systemPromptPath == nil ? Color.secondary : Color.green)
+                }
+                Text(files.promptStatus)
+                    .font(.caption).foregroundStyle(.secondary)
+                Button("system_prompt.txt 가져오기") { importKind = .systemPrompt; importing = true }
                 Button {
                     guard let model = files.languagePath, let vision = files.visionPath else { return }
-                    engine.load(modelURL: model, visionURL: vision) { _ in }
+                    engine.load(modelURL: model, visionURL: vision,
+                                loraURL: files.loraPath,
+                                systemPromptURL: files.systemPromptPath) { _ in }
                 } label: {
                     HStack {
                         Text(engine.busy ? "준비하는 중..." : engine.ready ? "모델 준비 완료" : "풀이 기능 준비하기")
@@ -51,6 +71,11 @@ struct MateSettingsView: View {
                     }
                 }
                 .disabled(files.languagePath == nil || files.visionPath == nil || engine.busy)
+                if !engine.loadStatus.isEmpty {
+                    Text(engine.loadStatus)
+                        .font(.caption2)
+                        .foregroundStyle(engine.ready ? Color.green : Color.red)
+                }
                 Button("내장 모델 다시 검사") { files.refresh() }
                 Text(files.bundleDiagnostic)
                     .font(.caption2).foregroundStyle(.secondary)
@@ -67,7 +92,7 @@ struct MateSettingsView: View {
         .onAppear { files.refresh() }
         .fileImporter(isPresented: $importing, allowedContentTypes: [.data], allowsMultipleSelection: false) { result in
             switch result {
-            case .success(let urls): if let url = urls.first { files.install(from: url, forVision: importVision) }
+            case .success(let urls): if let url = urls.first { files.install(from: url, kind: importKind) }
             case .failure(let error): files.message = error.localizedDescription
             }
         }
