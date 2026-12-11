@@ -36,13 +36,15 @@ enum MateAnswerStyle: String, CaseIterable, Identifiable {
 
 enum MatePrompt {
     static func first(style: MateAnswerStyle, trained: Bool = false) -> String {
-        if trained {
-            // The exact training system prompt is supplied separately when available.
-            return "이미지 속 수학 문제를 한국어로 단계별 풀이해 주세요. " + style.instruction +
-                " 문제 정리, 풀이, 정답 순서로 설명하고 최종 답은 \\boxed{답} 형식으로 마무리해 주세요."
-        }
-        return "이미지 속 문제나 질문에 한국어 존댓말로 자연스럽게 답해 주세요. " +
-            "필요한 풀이와 근거를 이해하기 쉽게 설명해 주세요. " + style.instruction +
-            " 수식은 \\(...\\) 또는 \\[...\\]로 표시하고 \\boxed는 사용하지 마세요."
+        // Even when LoRA is loaded, keep formatting consistent with the
+        // separately bundled compact system_prompt.txt. The old LoRA branch
+        // asked for \\boxed{} and conflicted with the new app instruction.
+        let conciseInstruction = trained
+            ? "학습된 수학 풀이 모델로서 이미지 속 문제를 한국어로 정확하고 간결하게 풀어 주세요. "
+            : "이미지 속 수학 문제를 한국어로 정확하고 간결하게 풀어 주세요. "
+        return conciseInstruction + style.instruction +
+            " 문제를 불필요하게 다시 쓰거나 고정된 단계 제목을 붙이지 마세요." +
+            " 수식은 반드시 \\(...\\) 또는 \\[...\\]로 감싸세요." +
+            " \\boxed는 사용하지 말고, 마지막에 정답: ... 형식으로 답하세요."
     }
 }

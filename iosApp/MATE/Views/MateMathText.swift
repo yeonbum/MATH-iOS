@@ -9,8 +9,16 @@ struct MateMathText: View {
     var isStreaming = false
     @State private var height: CGFloat = 60
 
+    // Math rendering must not depend on how many characters were generated.
+    // Both \(...\)/\[...\] and the widely used $...$/$$...$$ are supported.
     private var containsMath: Bool {
-        text.contains("\\(") || text.contains("\\[") || text.contains("$$")
+        if text.contains("\\(") || text.contains("\\[") || text.contains("$$") {
+            return true
+        }
+        // A single dollar sign (e.g. a price) must not force math rendering.
+        // Detect an actual balanced inline math pair instead.
+        return text.range(of: #"(?<!\\)\$(?!\$)[^\n$]+(?<!\\)\$"#,
+                          options: .regularExpression) != nil
     }
 
     var body: some View {
@@ -92,7 +100,8 @@ private struct MateMathWeb: UIViewRepresentable {
               delimiters: [
                 {left:'\\\\(', right:'\\\\)', display:false},
                 {left:'\\\\[', right:'\\\\]', display:true},
-                {left:'$$', right:'$$', display:true}
+                {left:'$$', right:'$$', display:true},
+                {left:'$', right:'$', display:false}
               ], throwOnError:false
             });
           }

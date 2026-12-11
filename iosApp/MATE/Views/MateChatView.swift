@@ -47,7 +47,9 @@ struct MateChatView: View {
                             let extending = continuationID == message.id
                             MateBubble(message: message,
                                        displayedText: extending ? message.text + streaming : nil,
-                                       isStreaming: extending || !message.complete)
+                                       // An unfinished persisted answer is NOT still streaming.
+                                       // Only the actively extending turn stays in plain text.
+                                       isStreaming: extending)
                         }
                         if !streaming.isEmpty && continuationID == nil {
                             MateBubble(message: MateMessage(role: .assistant, text: streaming, complete: false),
