@@ -35,66 +35,72 @@ struct MateCropView: View {
                     let layout = MateCropLayout(imageSize: uprightImage.size, containerSize: geometry.size)
                     let selected = layout.displayRect(for: crop)
 
-                    ZStack(alignment: .topLeading) {
+                    // Both the photo AND the selection use a single image-local
+                    // coordinate system whose (0,0) is the upper-left image pixel.
+                    // The whole canvas is centered once, instead of independently
+                    // positioning the photo and the selection in the outer view.
+                    ZStack {
                         Color(uiColor: .secondarySystemGroupedBackground)
 
-                        Image(uiImage: uprightImage)
-                            .resizable()
-                            .interpolation(.high)
-                            .frame(width: layout.imageRect.width, height: layout.imageRect.height)
-                            .position(x: layout.imageRect.midX, y: layout.imageRect.midY)
-                            .accessibilityHidden(true)
+                        ZStack(alignment: .topLeading) {
+                            Image(uiImage: uprightImage)
+                                .resizable()
+                                .interpolation(.high)
+                                .frame(width: layout.displaySize.width,
+                                       height: layout.displaySize.height)
+                                .accessibilityHidden(true)
 
-                        // Dim only the image outside the selected rectangle.
-                        Path { path in
-                            path.addRect(layout.imageRect)
-                            path.addRect(selected)
-                        }
-                        .fill(Color.black.opacity(0.46), style: FillStyle(eoFill: true))
-                        .allowsHitTesting(false)
-
-                        Rectangle()
-                            .fill(MateStyle.indigo.opacity(0.07))
-                            .overlay {
-                                Rectangle().strokeBorder(Color.white, lineWidth: 2)
+                            Path { path in
+                                path.addRect(CGRect(origin: .zero, size: layout.displaySize))
+                                path.addRect(selected)
                             }
-                            .frame(width: selected.width, height: selected.height)
-                            .contentShape(Rectangle())
-                            .position(x: selected.midX, y: selected.midY)
-                            .gesture(moveGesture(layout: layout))
-                            .accessibilityLabel("선택 영역 이동")
+                            .fill(Color.black.opacity(0.46), style: FillStyle(eoFill: true))
+                            .allowsHitTesting(false)
 
-                        // Rule-of-thirds grid: purely decorative and never intercepts touches.
-                        Path { path in
-                            for i in 1...2 {
-                                let fraction = CGFloat(i) / 3.0
-                                let x = selected.minX + selected.width * fraction
-                                let y = selected.minY + selected.height * fraction
-                                path.move(to: CGPoint(x: x, y: selected.minY))
-                                path.addLine(to: CGPoint(x: x, y: selected.maxY))
-                                path.move(to: CGPoint(x: selected.minX, y: y))
-                                path.addLine(to: CGPoint(x: selected.maxX, y: y))
-                            }
-                        }
-                        .stroke(Color.white.opacity(0.65), lineWidth: 0.8)
-                        .allowsHitTesting(false)
-
-                        ForEach(MateCropHandle.allCases, id: \.self) { handle in
-                            Circle()
-                                .fill(Color.white)
-                                .frame(width: 17, height: 17)
-                                .overlay { Circle().stroke(MateStyle.indigo, lineWidth: 2.5) }
-                                .frame(width: 44, height: 44) // Large, touch-friendly target
+                            Rectangle()
+                                .fill(MateStyle.indigo.opacity(0.07))
+                                .overlay {
+                                    Rectangle().strokeBorder(Color.white, lineWidth: 2)
+                                }
+                                .frame(width: selected.width, height: selected.height)
                                 .contentShape(Rectangle())
-                                .position(handle.point(in: selected))
-                                .gesture(resizeGesture(handle: handle, layout: layout))
-                                .accessibilityLabel(handle.accessibilityText)
+                                .position(x: selected.midX, y: selected.midY)
+                                .gesture(moveGesture(layout: layout))
+                                .accessibilityLabel("선택 영역 이동")
+
+                            Path { path in
+                                for i in 1...2 {
+                                    let fraction = CGFloat(i) / 3.0
+                                    let x = selected.minX + selected.width * fraction
+                                    let y = selected.minY + selected.height * fraction
+                                    path.move(to: CGPoint(x: x, y: selected.minY))
+                                    path.addLine(to: CGPoint(x: x, y: selected.maxY))
+                                    path.move(to: CGPoint(x: selected.minX, y: y))
+                                    path.addLine(to: CGPoint(x: selected.maxX, y: y))
+                                }
+                            }
+                            .stroke(Color.white.opacity(0.65), lineWidth: 0.8)
+                            .allowsHitTesting(false)
+
+                            ForEach(MateCropHandle.allCases, id: \.self) { handle in
+                                Circle()
+                                    .fill(Color.white)
+                                    .frame(width: 17, height: 17)
+                                    .overlay { Circle().stroke(MateStyle.indigo, lineWidth: 2.5) }
+                                    .frame(width: 44, height: 44)
+                                    .contentShape(Rectangle())
+                                    .position(handle.point(in: selected))
+                                    .gesture(resizeGesture(handle: handle, layout: layout))
+                                    .accessibilityLabel(handle.accessibilityText)
+                            }
                         }
+                        .frame(width: layout.displaySize.width,
+                               height: layout.displaySize.height,
+                               alignment: .topLeading)
+                        .clipped()
+                        .position(x: geometry.size.width / 2, y: geometry.size.height / 2)
                     }
-                    // Crucial: positions above are relative to GeometryReader, NOT an
-                    // intrinsic-sized ZStack centered elsewhere in the available space.
-                    .frame(width: geometry.size.width, height: geometry.size.height,
-                           alignment: .topLeading)
+                    .frame(width: geometry.size.width, height: geometry.size.height)
                     .clipped()
                 }
 
@@ -199,8 +205,8 @@ struct MateCropView: View {
             .onChanged { value in
                 if moveStart == nil { moveStart = crop }
                 guard let start = moveStart else { return }
-                let dx = value.translation.width / max(layout.imageRect.width, 1)
-                let dy = value.translation.height / max(layout.imageRect.height, 1)
+                let dx = value.translation.width / max(layout.displaySize.width, 1)
+                let dy = value.translation.height / max(layout.displaySize.height, 1)
                 let x = min(max(0, start.minX + dx), 1 - start.width)
                 let y = min(max(0, start.minY + dy), 1 - start.height)
                 crop = CGRect(x: x, y: y, width: start.width, height: start.height)
@@ -216,8 +222,8 @@ struct MateCropView: View {
                     resizeStart = crop
                 }
                 guard let start = resizeStart else { return }
-                let dx = value.translation.width / max(layout.imageRect.width, 1)
-                let dy = value.translation.height / max(layout.imageRect.height, 1)
+                let dx = value.translation.width / max(layout.displaySize.width, 1)
+                let dy = value.translation.height / max(layout.displaySize.height, 1)
                 crop = handle.resized(start, dx: dx, dy: dy)
             }
             .onEnded { _ in
@@ -240,8 +246,10 @@ struct MateCropView: View {
         showPreview = false
     }
 
-    /// Crop in CGImage pixels, never in UIKit points. The visual selection uses
-    /// exactly the same normalized crop on the same uprightImage.
+    /// Crop using exactly the upright bitmap that SwiftUI draws on screen.
+    /// `crop` uses fractions of the image itself, not the GeometryReader's bounds.
+    /// UIKit's renderer uses top-left coordinates and a scale of exactly 1,
+    /// so it cannot accidentally crop another part of an EXIF-rotated photo.
     private func makeCroppedImage() -> UIImage? {
         guard let source = uprightImage.cgImage else {
             cropError = "이미지 픽셀 데이터가 없어 자르기를 수행할 수 없습니다."
@@ -249,42 +257,57 @@ struct MateCropView: View {
         }
         let width = source.width
         let height = source.height
-        guard width > 0, height > 0 else {
-            cropError = "이미지의 크기가 올바르지 않습니다."
+        guard width > 0, height > 0,
+              crop.minX.isFinite, crop.minY.isFinite,
+              crop.maxX.isFinite, crop.maxY.isFinite else {
+            cropError = "선택 영역 또는 이미지 크기가 올바르지 않습니다."
             return nil
         }
-        let w = CGFloat(width)
-        let h = CGFloat(height)
-        let left = max(0, min(width - 1, Int(floor(crop.minX * w))))
-        let top = max(0, min(height - 1, Int(floor(crop.minY * h))))
-        let right = max(left + 1, min(width, Int(ceil(crop.maxX * w))))
-        let bottom = max(top + 1, min(height, Int(ceil(crop.maxY * h))))
-        let pixelRect = CGRect(x: left, y: top, width: right - left, height: bottom - top)
-        guard let result = source.cropping(to: pixelRect) else {
+
+        // Clamp and round against actual pixels, never screen points or scale.
+        let x0 = max(0, min(width - 1, Int(floor(max(0, crop.minX) * CGFloat(width)))))
+        let y0 = max(0, min(height - 1, Int(floor(max(0, crop.minY) * CGFloat(height)))))
+        let x1 = max(x0 + 1, min(width, Int(ceil(min(1, crop.maxX) * CGFloat(width)))))
+        let y1 = max(y0 + 1, min(height, Int(ceil(min(1, crop.maxY) * CGFloat(height)))))
+        let pixelRect = CGRect(x: x0, y: y0, width: x1 - x0, height: y1 - y0)
+
+        // Drawing the *displayed* normalized image at a negative offset is a
+        // direct "what you see is what you crop" operation. It also avoids any
+        // ambiguity between a UIImage's orientation and a CGImage's raw bytes.
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        format.opaque = false
+        let result = UIGraphicsImageRenderer(size: pixelRect.size, format: format).image { context in
+            context.cgContext.interpolationQuality = .high
+            uprightImage.draw(at: CGPoint(x: -pixelRect.minX, y: -pixelRect.minY))
+        }
+        guard let pixels = result.cgImage,
+              pixels.width == x1 - x0,
+              pixels.height == y1 - y0 else {
             cropError = "선택한 영역을 잘라낼 수 없습니다. 다시 선택해 주세요."
             return nil
         }
-        return UIImage(cgImage: result, scale: 1, orientation: .up)
+        return UIImage(cgImage: pixels, scale: 1, orientation: .up)
     }
+
 }
 
 private struct MateCropLayout {
-    let imageRect: CGRect
+    let displaySize: CGSize
 
     init(imageSize: CGSize, containerSize: CGSize) {
-        let scale = min(containerSize.width / max(imageSize.width, 1),
-                        containerSize.height / max(imageSize.height, 1))
-        let size = CGSize(width: imageSize.width * scale, height: imageSize.height * scale)
-        imageRect = CGRect(x: (containerSize.width - size.width) / 2,
-                           y: (containerSize.height - size.height) / 2,
-                           width: size.width, height: size.height)
+        let width = max(imageSize.width, 1)
+        let height = max(imageSize.height, 1)
+        let scale = min(max(0, containerSize.width) / width,
+                        max(0, containerSize.height) / height)
+        displaySize = CGSize(width: width * scale, height: height * scale)
     }
 
     func displayRect(for normalized: CGRect) -> CGRect {
-        CGRect(x: imageRect.minX + normalized.minX * imageRect.width,
-               y: imageRect.minY + normalized.minY * imageRect.height,
-               width: normalized.width * imageRect.width,
-               height: normalized.height * imageRect.height)
+        CGRect(x: normalized.minX * displaySize.width,
+               y: normalized.minY * displaySize.height,
+               width: normalized.width * displaySize.width,
+               height: normalized.height * displaySize.height)
     }
 }
 
